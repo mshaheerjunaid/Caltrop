@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tiltyard, the Caltrop control room</title>
+<link rel="icon" href="/brand/tiltyard-seal-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="/brand/tiltyard-seal-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- One heraldic field per mathematical family. Each is distinct in
+         shape as well as line, so the eight stay apart without colour. -->
+    <pattern id="pat-LAT" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0L12 12M12 0L0 12" class="pl"/>
+    </pattern>
+    <pattern id="pat-COD" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" class="pf"/><rect x="6" y="6" width="6" height="6" class="pf"/>
+    </pattern>
+    <pattern id="pat-HSH" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="3.2" class="pf"/>
+    </pattern>
+    <pattern id="pat-ECC" width="16" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 5C2.6 0 5.4 0 8 5S13.4 10 16 5" class="pl"/>
+    </pattern>
+    <pattern id="pat-LWE" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M6 0L12 7L6 14L0 7Z" class="pl"/>
+    </pattern>
+    <pattern id="pat-MVQ" width="14" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 9Q7 -3 14 9" class="pl"/>
+    </pattern>
+    <pattern id="pat-ISO" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.6" class="pl"/><path d="M10.6 7H14M0 7H3.4" class="pl"/>
+    </pattern>
+    <pattern id="pat-AES" width="16" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0.5H16M0 5.5H16M4 0.5V5.5M12 5.5V10" class="pl"/>
+    </pattern>
+    <path id="shield" d="M5 4H59V33C59 51 46 62 32 69C18 62 5 51 5 33Z"/>
+    <marker id="tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9L2.4 5Z" class="tip"/>
+    </marker>
+  </defs>
+</svg>
+
+<header class="masthead" id="masthead">
+  <a class="crest" href="#lists" aria-label="Tiltyard, the Caltrop control room">
+    <span class="seal" id="seal"><img src="/brand/tiltyard-seal-512.png" alt="" width="148" height="148" decoding="async"></span>
+    <span class="wordmark" id="wordmark">Tiltyard</span>
+  </a>
+</header>
+
+<div class="bar" id="bar">
+  <p class="engine" id="engine" aria-live="polite"><span class="lamp"></span><span class="engine-text">Waking the Engine</span></p>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-lists" aria-controls="view-lists" data-view="lists">The lists</button>
+    <button type="button" role="tab" id="tab-break" aria-controls="view-break" data-view="break">Break lab</button>
+    <button type="button" role="tab" id="tab-frontier" aria-controls="view-frontier" data-view="frontier">Frontier</button>
+    <button type="button" role="tab" id="tab-results" aria-controls="view-results" data-view="results">Results</button>
+    <button type="button" role="tab" id="tab-networks" aria-controls="view-networks" data-view="networks">Networks</button>
+    <button type="button" role="tab" id="tab-ledger" aria-controls="view-ledger" data-view="ledger">Ledger</button>
+    <button type="button" role="tab" id="tab-primer" aria-controls="view-primer" data-view="primer">Primer</button>
+    <span class="tab-rule" aria-hidden="true"></span>
+  </nav>
+  <a class="bar-seal" href="#lists" tabindex="-1" aria-hidden="true"><img src="/brand/tiltyard-seal-64.png" alt="" width="28" height="28" decoding="async"></a>
+</div>
+
+<main>
+  <section class="view" id="view-lists" role="tabpanel" aria-labelledby="tab-lists">
+    <div class="view-head">
+      <h1>The lists</h1>
+      <p class="lede">Run a real Caltrop handshake and watch each flight cross between the gates. Byte counts and computing times come from the run itself; only the path's round trip is simulated.</p>
+    </div>
+    <div class="controls">
+      <div class="tier-pick" role="radiogroup" aria-label="Tier" id="tier-pick"></div>
+      <div class="rtt">
+        <label for="rtt">Path round trip</label>
+        <input type="range" id="rtt" min="0" max="300" step="5" value="80" aria-describedby="rtt-out">
+        <output id="rtt-out" for="rtt">80 ms</output>
+      </div>
+      <button type="button" class="act" id="run">Run handshake</button>
+    </div>
+    <p class="tier-note" id="tier-note"></p>
+    <div class="arena-wrap plate">
+      <svg class="arena" id="arena" viewBox="0 0 1000 520" role="img" aria-labelledby="arena-title">
+        <title id="arena-title">Handshake flights between client and server</title>
+      </svg>
+      <aside class="ladder" aria-label="Key schedule">
+        <h2>Key schedule</h2>
+        <ol id="ladder"></ol>
+        <p class="transcript" id="transcript"></p>
+      </aside>
+    </div>
+    <div class="tally plate" id="tally" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-break" role="tabpanel" aria-labelledby="tab-break" hidden>
+    <div class="view-head">
+      <h1>Break lab</h1>
+      <p class="lede">Choose the families an adversary has broken. The board answers from the analysis at once; run the drill and the real code is attacked with every key of the broken families, to confirm each verdict.</p>
+    </div>
+    <div class="armoury" id="armoury" role="group" aria-label="Mathematical families"></div>
+    <div class="presets" role="group" aria-label="Scenarios">
+      <button type="button" class="quiet" data-preset="ECC">A quantum computer</button>
+      <button type="button" class="quiet" data-preset="ECC LAT">Quantum computer and lattices</button>
+      <button type="button" class="quiet" data-preset="ECC LWE COD">Plain LWE and codes as well</button>
+      <button type="button" class="quiet" data-preset="LAT COD ISO">The three proofs of Tier 4</button>
+      <button type="button" class="quiet" data-preset="">Mend every family</button>
+    </div>
+    <p class="fallen" id="fallen" aria-live="polite"></p>
+    <div class="board plate">
+      <div class="sheet">
+        <table id="board">
+          <caption class="sr">Which guarantees each tier keeps</caption>
+          <thead>
+            <tr><th scope="col">Tier</th><th scope="col">Server authentication</th><th scope="col">Live session secrecy</th><th scope="col">Recorded traffic secrecy</th><th scope="col">Drill on real code</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="board-foot">
+        <button type="button" class="act" id="drill">Run the drill</button>
+        <p id="drill-note" aria-live="polite">Not run for this scenario yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-frontier" role="tabpanel" aria-labelledby="tab-frontier" hidden>
+    <div class="view-head">
+      <h1>Frontier</h1>
+      <p class="lede">What each tier costs on the wire against how much breakage it survives. A quantum computer is assumed throughout, and the 29 scenarios add up to two more broken families to it.</p>
+    </div>
+    <div class="frontier-wrap plate">
+      <svg class="frontier" id="frontier" viewBox="0 0 900 470" role="img" aria-labelledby="frontier-title">
+        <title id="frontier-title">Handshake bytes against scenarios survived, per tier</title>
+      </svg>
+      <div class="legend">
+        <p><span class="key key-all"></span>Every guarantee holds</p>
+        <p><span class="key key-rec"></span>Recorded traffic stays secret</p>
+        <p class="legend-note">The rising line joins the tiers that no cheaper tier matches on coverage.</p>
+        <p class="legend-note">Tier 4 misses one scenario only: plain LWE and codes falling together exposes recordings, yet nobody can impersonate the server even then.</p>
+      </div>
+    </div>
+    <div class="field plate" id="field"></div>
+  </section>
+
+  <section class="view" id="view-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+    <div class="view-head">
+      <h1>Results</h1>
+      <p class="lede">Benchmark runs from data/benchmarks, read straight from their sealed files. Medians carry their 95% bootstrap intervals, and the checks below say whether each number is still the one the seal fixed.</p>
+    </div>
+    <div class="results-bar">
+      <span class="pick">
+        <label for="run-pick">Run</label>
+        <select id="run-pick"></select>
+      </span>
+      <span class="spacer"></span>
+      <button type="button" class="quiet" id="copy-md">Copy as Markdown</button>
+      <button type="button" class="act" id="export">Download report</button>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-networks" role="tabpanel" aria-labelledby="tab-networks" hidden>
+    <div class="view-head">
+      <h1>Networks</h1>
+      <p class="lede">Page loads in an unmodified Chrome, handshakes over the study's network profiles, and the link emulator's check of itself, each read from its sealed files in data/pageloads, data/emulated and data/netem.</p>
+    </div>
+    <div class="results-bar">
+      <span class="pick">
+        <label for="page-pick">Page-load run</label>
+        <select id="page-pick"></select>
+      </span>
+      <span class="pick">
+        <label for="site-pick">Site</label>
+        <select id="site-pick"></select>
+      </span>
+      <span class="pick">
+        <label for="metric-pick">Measure</label>
+        <select id="metric-pick">
+          <option value="lcp">Largest Contentful Paint</option>
+          <option value="load">Onload</option>
+          <option value="fcp">First Contentful Paint</option>
+          <option value="ttfb">Time to First Byte</option>
+        </select>
+      </span>
+      <span class="spacer"></span>
+      <button type="button" class="quiet" id="net-md">Copy as Markdown</button>
+    </div>
+    <div class="results" id="networks" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+    <div class="view-head">
+      <h1>Ledger</h1>
+      <p class="lede">Every field, benchmark, emulated and page-load run seals its records into a hash chain, as do recorded archives and measured profiles. Open one to check that nothing has changed since it was sealed.</p>
+    </div>
+    <div class="ledger-wrap">
+      <div class="shelf plate">
+        <h2>Sealed runs</h2>
+        <ul id="shelf"></ul>
+        <label class="file-pick">
+          <input type="file" id="ledger-file" accept=".ledger,text/plain">
+          <span>Check a ledger file from elsewhere</span>
+        </label>
+      </div>
+      <div class="chain plate" id="chain" aria-live="polite">
+        <p class="empty">Choose a run to check its chain and seal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-primer" role="tabpanel" aria-labelledby="tab-primer" hidden>
+    <div class="primer">
+      <nav class="toc" id="toc" aria-label="Chapters"></nav>
+      <article class="reading" id="reading"></article>
+    </div>
+  </section>
+</main>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="/brand/tiltyard-seal-96.png" alt="" width="34" height="34">
+</div>
+</body>
+</html>

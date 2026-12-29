@@ -1,0 +1,4 @@
+#!/bin/sh
+# Forced command for the vantage points' key: hands over the server's
+# current trust bundles as a tar stream and nothing else.
+cd /opt/caltrop/run && exec tar -cf - trust*.bundle

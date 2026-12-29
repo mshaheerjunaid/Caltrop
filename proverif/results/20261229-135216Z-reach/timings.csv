@@ -1,0 +1,11 @@
+model,seconds
+tier0_active_none.pv,0.15
+tier0_later_none.pv,0.17
+tier1_active_none.pv,0.42
+tier1_later_none.pv,0.57
+tier2_active_none.pv,1.17
+tier2_later_none.pv,1.84
+tier3_active_none.pv,1.59
+tier3_later_none.pv,2.01
+tier4_active_none.pv,7.12
+tier4_later_none.pv,7.38

@@ -1,0 +1,207 @@
+tier,broken,timing,property,expected,proverif,status,seconds,model
+0,LAT+COD+ECC,active,authentication,fails,fails,match,0.02,tier0_active_LAT-COD-ECC.pv
+0,LAT+COD+ECC,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-COD-ECC.pv
+0,LAT+COD+HSH+ECC,active,authentication,fails,fails,match,0.02,tier0_active_LAT-COD-HSH-ECC.pv
+0,LAT+COD+HSH+ECC,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-COD-HSH-ECC.pv
+0,LAT+COD+HSH,active,authentication,fails,fails,match,0.02,tier0_active_LAT-COD-HSH.pv
+0,LAT+COD+HSH,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-COD-HSH.pv
+0,LAT+COD,active,authentication,fails,fails,match,0.03,tier0_active_LAT-COD.pv
+0,LAT+COD,active,secrecy,fails,fails,match,0.03,tier0_active_LAT-COD.pv
+0,LAT+ECC,active,authentication,fails,fails,match,0.02,tier0_active_LAT-ECC.pv
+0,LAT+ECC,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-ECC.pv
+0,LAT+HSH+ECC,active,authentication,fails,fails,match,0.02,tier0_active_LAT-HSH-ECC.pv
+0,LAT+HSH+ECC,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-HSH-ECC.pv
+0,LAT+HSH,active,authentication,fails,fails,match,0.02,tier0_active_LAT-HSH.pv
+0,LAT+HSH,active,secrecy,fails,fails,match,0.02,tier0_active_LAT-HSH.pv
+0,LAT,active,authentication,fails,fails,match,0.02,tier0_active_LAT.pv
+0,LAT,active,secrecy,fails,fails,match,0.02,tier0_active_LAT.pv
+1,LAT+COD+ECC,active,authentication,fails,fails,match,0.03,tier1_active_LAT-COD-ECC.pv
+1,LAT+COD+ECC,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-COD-ECC.pv
+1,LAT+COD+HSH+ECC,active,authentication,fails,fails,match,0.03,tier1_active_LAT-COD-HSH-ECC.pv
+1,LAT+COD+HSH+ECC,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-COD-HSH-ECC.pv
+1,LAT+COD+HSH,active,authentication,fails,fails,match,0.03,tier1_active_LAT-COD-HSH.pv
+1,LAT+COD+HSH,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-COD-HSH.pv
+1,LAT+COD,active,authentication,fails,fails,match,0.03,tier1_active_LAT-COD.pv
+1,LAT+COD,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-COD.pv
+1,LAT+ECC,active,authentication,fails,fails,match,0.03,tier1_active_LAT-ECC.pv
+1,LAT+ECC,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-ECC.pv
+1,LAT+HSH+ECC,active,authentication,fails,fails,match,0.03,tier1_active_LAT-HSH-ECC.pv
+1,LAT+HSH+ECC,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-HSH-ECC.pv
+1,LAT+HSH,active,authentication,fails,fails,match,0.03,tier1_active_LAT-HSH.pv
+1,LAT+HSH,active,secrecy,fails,fails,match,0.03,tier1_active_LAT-HSH.pv
+1,LAT,active,authentication,fails,fails,match,0.03,tier1_active_LAT.pv
+1,LAT,active,secrecy,fails,fails,match,0.03,tier1_active_LAT.pv
+2,LAT+COD+ECC,active,authentication,fails,fails,match,0.08,tier2_active_LAT-COD-ECC.pv
+2,LAT+COD+ECC,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-ECC.pv
+2,LAT+COD+ECC,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-ECC.pv
+2,LAT+COD+HSH+ECC,active,authentication,fails,fails,match,0.08,tier2_active_LAT-COD-HSH-ECC.pv
+2,LAT+COD+HSH+ECC,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-HSH-ECC.pv
+2,LAT+COD+HSH+ECC,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-HSH-ECC.pv
+2,LAT+COD+HSH,active,authentication,fails,fails,match,0.08,tier2_active_LAT-COD-HSH.pv
+2,LAT+COD+HSH,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-HSH.pv
+2,LAT+COD+HSH,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-COD-HSH.pv
+2,LAT+COD,active,authentication,fails,fails,match,0.08,tier2_active_LAT-COD.pv
+2,LAT+COD,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-COD.pv
+2,LAT+COD,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-COD.pv
+2,LAT+ECC,active,authentication,fails,fails,match,0.08,tier2_active_LAT-ECC.pv
+2,LAT+ECC,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-ECC.pv
+2,LAT+ECC,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-ECC.pv
+2,LAT+HSH+ECC,active,authentication,fails,fails,match,0.08,tier2_active_LAT-HSH-ECC.pv
+2,LAT+HSH+ECC,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-HSH-ECC.pv
+2,LAT+HSH+ECC,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-HSH-ECC.pv
+2,LAT+HSH,active,authentication,fails,fails,match,0.08,tier2_active_LAT-HSH.pv
+2,LAT+HSH,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT-HSH.pv
+2,LAT+HSH,active,secrecy,fails,fails,match,0.08,tier2_active_LAT-HSH.pv
+2,LAT,active,authentication,fails,fails,match,0.08,tier2_active_LAT.pv
+2,LAT,active,early_secrecy,fails,fails,match,0.08,tier2_active_LAT.pv
+2,LAT,active,secrecy,fails,fails,match,0.08,tier2_active_LAT.pv
+3,LAT+COD+ECC,active,authentication,fails,fails,match,0.23,tier3_active_LAT-COD-ECC.pv
+3,LAT+COD+ECC,active,early_secrecy,fails,fails,match,0.23,tier3_active_LAT-COD-ECC.pv
+3,LAT+COD+ECC,active,secrecy,fails,fails,match,0.23,tier3_active_LAT-COD-ECC.pv
+3,LAT+COD+HSH+ECC,active,authentication,fails,fails,match,0.09,tier3_active_LAT-COD-HSH-ECC.pv
+3,LAT+COD+HSH+ECC,active,early_secrecy,fails,fails,match,0.09,tier3_active_LAT-COD-HSH-ECC.pv
+3,LAT+COD+HSH+ECC,active,secrecy,fails,fails,match,0.09,tier3_active_LAT-COD-HSH-ECC.pv
+3,LAT+COD+HSH,active,authentication,fails,fails,match,0.10,tier3_active_LAT-COD-HSH.pv
+3,LAT+COD+HSH,active,early_secrecy,fails,fails,match,0.10,tier3_active_LAT-COD-HSH.pv
+3,LAT+COD+HSH,active,secrecy,fails,fails,match,0.10,tier3_active_LAT-COD-HSH.pv
+3,LAT+COD,active,authentication,fails,fails,match,0.22,tier3_active_LAT-COD.pv
+3,LAT+COD,active,early_secrecy,fails,fails,match,0.22,tier3_active_LAT-COD.pv
+3,LAT+COD,active,secrecy,fails,fails,match,0.22,tier3_active_LAT-COD.pv
+3,LAT+HSH+ECC,active,authentication,fails,fails,match,0.09,tier3_active_LAT-HSH-ECC.pv
+3,LAT+HSH+ECC,active,early_secrecy,fails,fails,match,0.09,tier3_active_LAT-HSH-ECC.pv
+3,LAT+HSH+ECC,active,secrecy,fails,fails,match,0.09,tier3_active_LAT-HSH-ECC.pv
+3,LAT+HSH,active,authentication,fails,fails,match,0.09,tier3_active_LAT-HSH.pv
+3,LAT+HSH,active,early_secrecy,fails,fails,match,0.09,tier3_active_LAT-HSH.pv
+3,LAT+HSH,active,secrecy,fails,fails,match,0.09,tier3_active_LAT-HSH.pv
+4,LAT+COD+ECC+ISO+AES,active,authentication,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO-AES.pv
+4,LAT+COD+ECC+ISO+AES,active,early_secrecy,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO-AES.pv
+4,LAT+COD+ECC+ISO+AES,active,secrecy,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO-AES.pv
+4,LAT+COD+ECC+ISO,active,authentication,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO.pv
+4,LAT+COD+ECC+ISO,active,early_secrecy,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO.pv
+4,LAT+COD+ECC+ISO,active,secrecy,fails,fails,match,8.81,tier4_active_LAT-COD-ECC-ISO.pv
+4,LAT+COD+ECC+LWE+AES,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-AES.pv
+4,LAT+COD+ECC+LWE+AES,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-AES.pv
+4,LAT+COD+ECC+LWE+AES,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-AES.pv
+4,LAT+COD+ECC+LWE+ISO+AES,active,authentication,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-LWE-ISO-AES.pv
+4,LAT+COD+ECC+LWE+ISO+AES,active,early_secrecy,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-LWE-ISO-AES.pv
+4,LAT+COD+ECC+LWE+ISO+AES,active,secrecy,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-LWE-ISO-AES.pv
+4,LAT+COD+ECC+LWE+ISO,active,authentication,fails,fails,match,8.96,tier4_active_LAT-COD-ECC-LWE-ISO.pv
+4,LAT+COD+ECC+LWE+ISO,active,early_secrecy,fails,fails,match,8.96,tier4_active_LAT-COD-ECC-LWE-ISO.pv
+4,LAT+COD+ECC+LWE+ISO,active,secrecy,fails,fails,match,8.96,tier4_active_LAT-COD-ECC-LWE-ISO.pv
+4,LAT+COD+ECC+LWE+MVQ+AES,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+AES,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+AES,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,9.08,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,9.08,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,9.08,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO,active,authentication,fails,fails,match,8.93,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO,active,early_secrecy,fails,fails,match,8.93,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+ECC+LWE+MVQ+ISO,active,secrecy,fails,fails,match,8.93,tier4_active_LAT-COD-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+ECC+LWE+MVQ,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ.pv
+4,LAT+COD+ECC+LWE+MVQ,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ.pv
+4,LAT+COD+ECC+LWE+MVQ,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE-MVQ.pv
+4,LAT+COD+ECC+LWE,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE.pv
+4,LAT+COD+ECC+LWE,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE.pv
+4,LAT+COD+ECC+LWE,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-ECC-LWE.pv
+4,LAT+COD+ECC+MVQ+ISO+AES,active,authentication,fails,fails,match,8.73,tier4_active_LAT-COD-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,8.73,tier4_active_LAT-COD-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+MVQ+ISO+AES,active,secrecy,fails,fails,match,8.73,tier4_active_LAT-COD-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+ECC+MVQ+ISO,active,authentication,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-MVQ-ISO.pv
+4,LAT+COD+ECC+MVQ+ISO,active,early_secrecy,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-MVQ-ISO.pv
+4,LAT+COD+ECC+MVQ+ISO,active,secrecy,fails,fails,match,8.87,tier4_active_LAT-COD-ECC-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+ISO+AES,active,authentication,fails,fails,match,8.86,tier4_active_LAT-COD-HSH-ECC-ISO-AES.pv
+4,LAT+COD+HSH+ECC+ISO+AES,active,early_secrecy,fails,fails,match,8.86,tier4_active_LAT-COD-HSH-ECC-ISO-AES.pv
+4,LAT+COD+HSH+ECC+ISO+AES,active,secrecy,fails,fails,match,8.86,tier4_active_LAT-COD-HSH-ECC-ISO-AES.pv
+4,LAT+COD+HSH+ECC+ISO,active,authentication,fails,fails,match,8.85,tier4_active_LAT-COD-HSH-ECC-ISO.pv
+4,LAT+COD+HSH+ECC+ISO,active,early_secrecy,fails,fails,match,8.85,tier4_active_LAT-COD-HSH-ECC-ISO.pv
+4,LAT+COD+HSH+ECC+ISO,active,secrecy,fails,fails,match,8.85,tier4_active_LAT-COD-HSH-ECC-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+AES,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE-AES.pv
+4,LAT+COD+HSH+ECC+LWE+AES,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE-AES.pv
+4,LAT+COD+HSH+ECC+LWE+AES,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE-AES.pv
+4,LAT+COD+HSH+ECC+LWE+ISO+AES,active,authentication,fails,fails,match,9.06,tier4_active_LAT-COD-HSH-ECC-LWE-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+ISO+AES,active,early_secrecy,fails,fails,match,9.06,tier4_active_LAT-COD-HSH-ECC-LWE-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+ISO+AES,active,secrecy,fails,fails,match,9.06,tier4_active_LAT-COD-HSH-ECC-LWE-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+ISO,active,authentication,fails,fails,match,9.00,tier4_active_LAT-COD-HSH-ECC-LWE-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+ISO,active,early_secrecy,fails,fails,match,9.00,tier4_active_LAT-COD-HSH-ECC-LWE-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+ISO,active,secrecy,fails,fails,match,9.00,tier4_active_LAT-COD-HSH-ECC-LWE-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+AES,active,authentication,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+AES,active,early_secrecy,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+AES,active,secrecy,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,0.29,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.29,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.29,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO,active,authentication,fails,fails,match,9.35,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO,active,early_secrecy,fails,fails,match,9.35,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ+ISO,active,secrecy,fails,fails,match,9.35,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ,active,authentication,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ,active,early_secrecy,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ.pv
+4,LAT+COD+HSH+ECC+LWE+MVQ,active,secrecy,fails,holds,not shown,0.15,tier4_active_LAT-COD-HSH-ECC-LWE-MVQ.pv
+4,LAT+COD+HSH+ECC+LWE,active,authentication,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE.pv
+4,LAT+COD+HSH+ECC+LWE,active,early_secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE.pv
+4,LAT+COD+HSH+ECC+LWE,active,secrecy,fails,holds,not shown,0.14,tier4_active_LAT-COD-HSH-ECC-LWE.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO,active,authentication,fails,fails,match,8.91,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO,active,early_secrecy,fails,fails,match,8.91,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO.pv
+4,LAT+COD+HSH+ECC+MVQ+ISO,active,secrecy,fails,fails,match,8.91,tier4_active_LAT-COD-HSH-ECC-MVQ-ISO.pv
+4,LAT+COD+HSH+ISO+AES,active,authentication,fails,fails,match,8.53,tier4_active_LAT-COD-HSH-ISO-AES.pv
+4,LAT+COD+HSH+ISO+AES,active,early_secrecy,fails,fails,match,8.53,tier4_active_LAT-COD-HSH-ISO-AES.pv
+4,LAT+COD+HSH+ISO+AES,active,secrecy,fails,fails,match,8.53,tier4_active_LAT-COD-HSH-ISO-AES.pv
+4,LAT+COD+HSH+ISO,active,authentication,fails,fails,match,8.57,tier4_active_LAT-COD-HSH-ISO.pv
+4,LAT+COD+HSH+ISO,active,early_secrecy,fails,fails,match,8.57,tier4_active_LAT-COD-HSH-ISO.pv
+4,LAT+COD+HSH+ISO,active,secrecy,fails,fails,match,8.57,tier4_active_LAT-COD-HSH-ISO.pv
+4,LAT+COD+HSH+LWE+ISO+AES,active,authentication,fails,fails,match,8.71,tier4_active_LAT-COD-HSH-LWE-ISO-AES.pv
+4,LAT+COD+HSH+LWE+ISO+AES,active,early_secrecy,fails,fails,match,8.71,tier4_active_LAT-COD-HSH-LWE-ISO-AES.pv
+4,LAT+COD+HSH+LWE+ISO+AES,active,secrecy,fails,fails,match,8.71,tier4_active_LAT-COD-HSH-LWE-ISO-AES.pv
+4,LAT+COD+HSH+LWE+ISO,active,authentication,fails,fails,match,8.58,tier4_active_LAT-COD-HSH-LWE-ISO.pv
+4,LAT+COD+HSH+LWE+ISO,active,early_secrecy,fails,fails,match,8.58,tier4_active_LAT-COD-HSH-LWE-ISO.pv
+4,LAT+COD+HSH+LWE+ISO,active,secrecy,fails,fails,match,8.58,tier4_active_LAT-COD-HSH-LWE-ISO.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO,active,authentication,fails,fails,match,8.73,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO,active,early_secrecy,fails,fails,match,8.73,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+LWE+MVQ+ISO,active,secrecy,fails,fails,match,8.73,tier4_active_LAT-COD-HSH-LWE-MVQ-ISO.pv
+4,LAT+COD+HSH+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-COD-HSH-MVQ-ISO-AES.pv
+4,LAT+COD+HSH+MVQ+ISO,active,authentication,fails,fails,match,8.64,tier4_active_LAT-COD-HSH-MVQ-ISO.pv
+4,LAT+COD+HSH+MVQ+ISO,active,early_secrecy,fails,fails,match,8.64,tier4_active_LAT-COD-HSH-MVQ-ISO.pv
+4,LAT+COD+HSH+MVQ+ISO,active,secrecy,fails,fails,match,8.64,tier4_active_LAT-COD-HSH-MVQ-ISO.pv
+4,LAT+COD+ISO+AES,active,authentication,fails,fails,match,8.47,tier4_active_LAT-COD-ISO-AES.pv
+4,LAT+COD+ISO+AES,active,early_secrecy,fails,fails,match,8.47,tier4_active_LAT-COD-ISO-AES.pv
+4,LAT+COD+ISO+AES,active,secrecy,fails,fails,match,8.47,tier4_active_LAT-COD-ISO-AES.pv
+4,LAT+COD+ISO,active,authentication,fails,fails,match,8.49,tier4_active_LAT-COD-ISO.pv
+4,LAT+COD+ISO,active,early_secrecy,fails,fails,match,8.49,tier4_active_LAT-COD-ISO.pv
+4,LAT+COD+ISO,active,secrecy,fails,fails,match,8.49,tier4_active_LAT-COD-ISO.pv
+4,LAT+COD+LWE+ISO+AES,active,authentication,fails,fails,match,8.58,tier4_active_LAT-COD-LWE-ISO-AES.pv
+4,LAT+COD+LWE+ISO+AES,active,early_secrecy,fails,fails,match,8.58,tier4_active_LAT-COD-LWE-ISO-AES.pv
+4,LAT+COD+LWE+ISO+AES,active,secrecy,fails,fails,match,8.58,tier4_active_LAT-COD-LWE-ISO-AES.pv
+4,LAT+COD+LWE+ISO,active,authentication,fails,fails,match,8.48,tier4_active_LAT-COD-LWE-ISO.pv
+4,LAT+COD+LWE+ISO,active,early_secrecy,fails,fails,match,8.48,tier4_active_LAT-COD-LWE-ISO.pv
+4,LAT+COD+LWE+ISO,active,secrecy,fails,fails,match,8.48,tier4_active_LAT-COD-LWE-ISO.pv
+4,LAT+COD+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO-AES.pv
+4,LAT+COD+LWE+MVQ+ISO,active,authentication,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO.pv
+4,LAT+COD+LWE+MVQ+ISO,active,early_secrecy,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO.pv
+4,LAT+COD+LWE+MVQ+ISO,active,secrecy,fails,fails,match,8.65,tier4_active_LAT-COD-LWE-MVQ-ISO.pv
+4,LAT+COD+MVQ+ISO+AES,active,authentication,fails,fails,match,8.56,tier4_active_LAT-COD-MVQ-ISO-AES.pv
+4,LAT+COD+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,8.56,tier4_active_LAT-COD-MVQ-ISO-AES.pv
+4,LAT+COD+MVQ+ISO+AES,active,secrecy,fails,fails,match,8.56,tier4_active_LAT-COD-MVQ-ISO-AES.pv
+4,LAT+COD+MVQ+ISO,active,authentication,fails,fails,match,8.61,tier4_active_LAT-COD-MVQ-ISO.pv
+4,LAT+COD+MVQ+ISO,active,early_secrecy,fails,fails,match,8.61,tier4_active_LAT-COD-MVQ-ISO.pv
+4,LAT+COD+MVQ+ISO,active,secrecy,fails,fails,match,8.61,tier4_active_LAT-COD-MVQ-ISO.pv
+4,LAT+HSH+ECC+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+ECC+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+ECC+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+ECC+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+HSH+ECC+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+HSH+ECC+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-ECC-MVQ-ISO-AES.pv
+4,LAT+HSH+LWE+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+LWE+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+LWE+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-LWE-MVQ-ISO-AES.pv
+4,LAT+HSH+MVQ+ISO+AES,active,authentication,fails,fails,match,0.28,tier4_active_LAT-HSH-MVQ-ISO-AES.pv
+4,LAT+HSH+MVQ+ISO+AES,active,early_secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-MVQ-ISO-AES.pv
+4,LAT+HSH+MVQ+ISO+AES,active,secrecy,fails,fails,match,0.28,tier4_active_LAT-HSH-MVQ-ISO-AES.pv

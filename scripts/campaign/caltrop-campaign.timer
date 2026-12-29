@@ -1,0 +1,10 @@
+[Unit]
+Description=Caltrop field campaign every two hours at this vantage's minute
+
+[Timer]
+OnCalendar=SLOT_CALENDAR
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

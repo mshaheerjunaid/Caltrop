@@ -1,0 +1,21 @@
+[package]
+name = "tiltyard"
+description = "Tiltyard: the loopback-only control room for Caltrop, with real handshakes, break drills, the cost frontier and ledger checks"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+caltrop-core = { path = "../caltrop-core" }
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2.6"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "signal"] }
+
+[lints]
+workspace = true

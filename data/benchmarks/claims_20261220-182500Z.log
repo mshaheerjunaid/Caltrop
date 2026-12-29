@@ -1,0 +1,403 @@
+   Compiling caltrop-budget v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-budget)
+   Compiling caltrop-params v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-params)
+   Compiling quinn-proto v0.11.19 (D:\Caltrop\caltrop\vendor\quinn-proto)
+   Compiling caltrop-core v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-core)
+   Compiling tiltyard v0.1.0 (D:\Caltrop\caltrop\crates\tiltyard)
+   Compiling caltrop-netem v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-netem)
+warning: use of deprecated function `rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> vendor\quinn-proto\src\crypto\rustls.rs:586:42
+    |
+586 |     let provider = rustls::crypto::ring::default_provider();
+    |                                          ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `rustls::quic::Connection::read_hs`: replaced by `read_hs_in_space()` which checks handshake message alignment
+   --> vendor\quinn-proto\src\crypto\rustls.rs:107:20
+    |
+107 |         self.inner.read_hs(buf).map_err(|e| {
+    |                    ^^^^^^^
+
+   Compiling quinn v0.11.12
+   Compiling caltrop-quic v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-quic)
+warning: `quinn-proto` (lib) generated 2 warnings
+   Compiling caltrop-pageload v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-pageload)
+   Compiling caltrop-bench v0.1.0 (D:\Caltrop\caltrop\crates\caltrop-bench)
+    Finished `release` profile [optimized] target(s) in 1m 20s
+     Running unittests src\main.rs (target\release\build\caltrop-bench/8891347c7d07decd\out\caltrop_bench-8891347c7d07decd.exe)
+
+running 5 tests
+test tests::statistics_follow_their_definitions ... ok
+test tests::the_shuffle_is_a_permutation_and_reproducible ... ok
+test tests::stamps_are_utc ... ok
+test tests::one_round_of_each_kind_runs ... ok
+test tests::a_capacity_window_completes_every_handshake_with_and_without_batching ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running unittests src\main.rs (target\release\build\caltrop-budget/b4c968d8171e02d6\out\caltrop_budget-b4c968d8171e02d6.exe)
+
+running 6 tests
+test tests::thousands_separator ... ok
+test tests::tier0_chain_overflows_quic_allowance_under_defaults ... ok
+test tests::tier3_fits_one_quic_round_trip_under_defaults ... ok
+test tests::only_the_landmark_tiers_survive_every_single_break ... ok
+test tests::tier4_client_flight_buys_its_own_allowance ... ok
+test tests::date_conversion ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\build\caltrop-core/5202037983dcf2d7\out\caltrop_core-5202037983dcf2d7.exe)
+
+running 40 tests
+test alg::tests::codes_round_trip ... ok
+test codec::tests::truncation_is_an_error ... ok
+test alg::tests::registry_and_implementation_agree_on_every_size ... ok
+test pin::tests::pin_only_rises ... ok
+test codec::tests::round_trip ... ok
+test combiner::tests::boundaries_are_unambiguous ... ok
+test hash::tests::transcript_matches_one_shot_hash ... ok
+test batch::tests::a_proof_with_any_field_changed_leads_elsewhere_or_nowhere ... ok
+test messages::tests::hellos_round_trip ... ok
+test batch::tests::one_handshake_signs_the_ordinary_content ... ok
+test messages::tests::oversized_declarations_are_refused_before_buffering ... ok
+test mtc::tests::a_proof_for_one_index_fails_at_another ... ok
+test provenance::tests::a_sentence_starts_with_a_capital ... ok
+test mtc::tests::every_leaf_proves_inclusion ... ok
+test provenance::tests::processor_names_lose_their_trademark_marks ... ok
+test provenance::tests::the_entry_keeps_every_field_and_no_stray_separator ... ok
+test ledger::tests::a_sealed_ledger_verifies_and_round_trips ... ok
+test schedule::tests::exporter_and_key_update_are_label_separated ... ok
+test hash::tests::known_answer_for_empty_input ... ok
+test mtc::tests::depth_grows_with_the_batch ... ok
+test combiner::tests::every_input_changes_the_output ... ok
+test ledger::tests::every_kind_of_tampering_is_caught ... ok
+test messages::tests::duplicates_and_unsafe_names_are_refused ... ok
+test schedule::tests::labels_separate_outputs ... ok
+test provenance::tests::this_machine_has_a_host_an_operator_and_a_processor ... ok
+test ledger::tests::values_cannot_forge_separators ... ok
+test messages::tests::trailing_garbage_is_rejected ... ok
+test schedule::tests::finished_round_trip_and_rejection ... ok
+test schedule::tests::secrets_never_print ... ok
+test schedule::tests::static_secret_changes_the_master ... ok
+test stats::tests::a_constant_series_has_no_spread_and_an_empty_one_has_no_interval ... ok
+test stats::tests::each_series_draws_from_its_own_generator ... ok
+test stats::tests::the_median_follows_its_definition ... ok
+test batch::tests::a_free_signer_and_an_unbatched_algorithm_both_sign_alone ... ok
+test batch::tests::handshakes_that_find_the_signer_busy_share_one_signature ... ok
+test stats::tests::the_interval_brackets_the_median_and_repeats_exactly ... ok
+test alg::tests::every_kem_round_trips_with_published_sizes ... ok
+test batch::tests::every_member_of_a_batch_verifies_and_only_its_own_transcript_does ... ok
+test alg::tests::derandomised_signers_are_deterministic_per_message ... ok
+test alg::tests::every_signature_scheme_signs_with_published_sizes ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests\attacks.rs (target\release\build\caltrop-core/92c5daa4005a4c66\out\attacks-92c5daa4005a4c66.exe)
+
+running 15 tests
+test tier3_holds_when_codes_fall ... ok
+test a_lattice_only_landmark_cannot_carry_tier3 ... ok
+test a_landmark_with_a_forged_second_signature_is_refused ... ok
+test lattice_break_impersonates_tier0_and_the_pin_stops_the_downgrade ... ok
+test efrodo_keys_cannot_be_certified ... ok
+test chain_binding_trap_lets_a_lattice_break_impersonate_tier2 ... ok
+test tier4_holds_when_isogenies_and_lattices_fall ... ok
+test tier3_holds_when_lattices_fall ... ok
+test tier4_falls_only_when_all_three_proof_families_fall ... ok
+test a_hash_only_landmark_cannot_carry_tier3 ... ok
+test tier4_holds_when_lattices_and_codes_both_fall ... ok
+test landmark_equivocation_is_detected ... ok
+test stripping_the_strong_tiers_from_the_offer_is_caught_when_signatures_hold ... ok
+test any_four_of_five_landmark_families_cannot_carry_tier4 ... ok
+test any_flipped_byte_in_the_server_flight_is_caught ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.89s
+
+     Running tests\batch.rs (target\release\build\caltrop-core/54f0bfdda91a4a76\out\batch-54f0bfdda91a4a76.exe)
+
+running 4 tests
+test a_shared_signature_completes_every_signing_tier ... ok
+test a_proof_moved_from_another_handshake_is_refused ... ok
+test handshakes_gathered_together_share_one_signature ... ok
+test a_touched_proof_or_signature_is_refused ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s
+
+     Running tests\drills.rs (target\release\build\caltrop-core/9d53b78665e4424c\out\drills-9d53b78665e4424c.exe)
+
+running 1 test
+Tier 0: 4 scenarios, 2 allow impersonation, 1 expose recorded traffic
+Tier 0m: 4 scenarios, 2 allow impersonation, 1 expose recorded traffic
+Tier 1: 8 scenarios, 4 allow impersonation, 1 expose recorded traffic
+Tier 2: 8 scenarios, 4 allow impersonation, 1 expose recorded traffic
+Tier 3: 16 scenarios, 6 allow impersonation, 2 expose recorded traffic
+Tier 4: 192 scenarios, 36 allow impersonation, 16 expose recorded traffic
+test every_drill_agrees_with_the_analysis ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.74s
+
+     Running tests\fuzz.rs (target\release\build\caltrop-core/4daffb714eab3b80\out\fuzz-4daffb714eab3b80.exe)
+
+running 5 tests
+test the_decoder_never_panics_on_mutated_or_random_input ... ok
+test mutated_client_hellos_never_panic_the_server ... ok
+test mutated_batched_server_flights_never_complete_a_handshake ... ok
+test mutated_client_flights_are_rejected_by_the_server ... ok
+test mutated_server_flights_never_complete_a_handshake ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.70s
+
+     Running tests\handshake.rs (target\release\build\caltrop-core/e95c2b5a6cdba42a\out\handshake-e95c2b5a6cdba42a.exe)
+
+running 10 tests
+test server_falls_back_to_what_it_supports ... ok
+
+| Tier | Client first (crypto/total) | Server first (crypto/total) | Client later (crypto/total) | Server last (total) |
+|---|---|---|---|---|
+| 0 | 1624/1690 | 20689/20939 | 0/68 | 0 |
+| 0m | 1624/1690 | 9492/9652 | 0/68 | 0 |
+| 1 | 8861/8932 | 35110/35365 | 0/68 | 0 |
+test key_shares_cover_every_offered_tier ... ok
+| 2 | 8861/8932 | 36696/36879 | 15989/16072 | 68 |
+| 3 | 8861/8932 | 25499/25592 | 15989/16072 | 68 |
+test pin_removes_weaker_tiers_from_the_offer ... ok
+test tier4_offers_plain_lwe_and_a_fresh_frodo_key_every_time ... ok
+test server_follows_the_client_preference_order ... ok
+test events_come_in_the_order_quic_needs ... ok
+test every_tier_completes_and_both_sides_agree ... ok
+| 4 | 30381/30457 | 47706/47818 | 15989/16072 | 68 |
+test wire_crypto_bytes_match_the_parameter_registry ... ok
+test kem_tier_client_keys_are_ready_before_the_server_finished ... ok
+test streaming_one_message_at_a_time_matches_whole_flights ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s
+
+     Running unittests src\lib.rs (target\release\build\caltrop-netem/8661611e2e46ff57\out\caltrop_netem-8661611e2e46ff57.exe)
+
+running 26 tests
+test check::tests::a_late_first_datagram_does_not_inflate_the_rate ... ok
+test check::tests::fast_links_get_bursts_that_last_long_enough ... ok
+test check::tests::the_triangular_spread_constant_is_right ... ok
+test clock::tests::the_spin_window_follows_the_overshoot_within_bounds ... ok
+test probe::tests::loss_runs_and_directions_are_counted_correctly ... ok
+test profile::tests::overrides_make_a_custom_profile_with_a_matching_queue ... ok
+test profile::tests::the_gilbert_channel_has_the_asked_for_rate_and_burst ... ok
+test profile::tests::profile_files_round_trip_and_reject_damage ... ok
+test profile::tests::the_plan_profiles_match_the_table_and_are_valid ... ok
+test check::tests::a_receiver_pause_near_the_end_barely_moves_the_rate ... ok
+test shaper::tests::a_burst_inside_one_jitter_slot_keeps_its_spacing ... ok
+test shaper::tests::delay_is_half_the_round_trip_each_way ... ok
+test shaper::tests::jitter_stays_in_bounds_and_never_reorders ... ok
+test shaper::tests::oversized_datagrams_are_dropped_at_the_mtu ... ok
+test shaper::tests::the_bottleneck_spaces_datagrams_and_drops_past_the_queue ... ok
+test shaper::tests::the_same_seed_and_arrivals_give_the_same_fates ... ok
+test record::tests::stamps_are_utc_and_slugs_are_safe ... ok
+test shaper::tests::random_and_bursty_loss_hit_their_rates ... ok
+test record::tests::a_sealed_ledger_verifies ... ok
+test relay::tests::each_client_gets_its_own_flow_and_switching_upstream_closes_them ... ok
+test probe::tests::the_echo_ignores_requests_without_a_valid_cookie ... ok
+test clock::tests::a_calibrated_clock_wakes_close_to_its_deadlines ... ok
+test check::tests::the_emulator_passes_its_own_check_on_a_shaped_lossy_link ... ok
+test probe::tests::a_probe_through_the_emulator_recovers_the_bandwidth_each_way ... ok
+test relay::tests::a_round_trip_through_the_relay_takes_the_profiles_rtt ... ok
+test probe::tests::a_probe_through_the_emulator_recovers_delay_jitter_and_loss ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.83s
+
+     Running unittests src\main.rs (target\release\build\caltrop-netem/e59526bc8629b7eb\out\caltrop_netem-e59526bc8629b7eb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\build\caltrop-pageload/b6743552bad48bcf\out\caltrop_pageload-b6743552bad48bcf.exe)
+
+running 8 tests
+test archive::tests::origins_and_queries_are_cut_correctly ... ok
+test archive::tests::lookups_prefer_exact_then_the_closest_query ... ok
+test certs::tests::base64_matches_the_rfc_vectors ... ok
+test archive::tests::archives_round_trip_and_refuse_edits ... ok
+test wire::tests::damaged_frames_are_refused ... ok
+test wire::tests::requests_and_heads_round_trip ... ok
+test record::tests::sites_files_take_urls_and_notes ... ok
+test certs::tests::every_host_gets_a_certificate_with_the_one_leaf_key ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\build\caltrop-pageload/54883215f4820f1c\out\caltrop_pageload-54883215f4820f1c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chrome.rs (target\release\build\caltrop-pageload/7d0ad7bfa8bbd6d9\out\chrome-7d0ad7bfa8bbd6d9.exe)
+
+running 1 test
+test a_site_records_and_replays_in_chrome_over_caltrop_and_tls ... ignored, starts Chrome; run with --ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\replay_path.rs (target\release\build\caltrop-pageload/943bc787cf7e4ed7\out\replay_path-943bc787cf7e4ed7.exe)
+
+running 1 test
+Tier 0: handshakes [94.0, 95.0] ms, 363383 bytes down
+Tier 3: handshakes [84.0, 82.0] ms, 374949 bytes down
+TLS 1.3 X25519MLKEM768: handshakes [32.0, 32.0] ms, 324300 bytes down
+test requests_cross_the_emulated_link_over_every_kind_of_arm ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s
+
+     Running unittests src\lib.rs (target\release\build\caltrop-params/c44d0ed40fb6e272\out\caltrop_params-c44d0ed40fb6e272.exe)
+
+running 15 tests
+test tests::closure_adds_module_lattices_to_a_plain_lwe_break ... ok
+test tests::single_breaks_match_the_design ... ok
+test tests::every_scheme_is_at_its_strongest_standard_set ... ok
+test tests::symbolic_tier_zero_covers_its_landmark_variant ... ok
+test tests::tier2_falls_to_a_lattice_break_through_its_chain ... ok
+test tests::subset_enumeration ... ok
+test tests::only_frodo_is_ephemeral_only ... ok
+test tests::tier4_recorded_traffic_falls_only_to_plain_lwe_and_codes ... ok
+test tests::tier_codes_and_labels_round_trip ... ok
+test tests::tier4_authentication_survives_every_pair_of_breaks ... ok
+test tests::tier0_loses_hndl_secrecy_only_when_both_ke_families_fall ... ok
+test tests::tier3_falls_when_lattice_and_hash_both_fall ... ok
+test tests::tier_byte_table_matches_the_plan ... ok
+test tests::agreement_differs_from_authentication_only_where_secrecy_is_lost ... ok
+test tests::proverif_expectations_agree_with_this_crate ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\build\caltrop-quic/82b1a47fa0e0a8f3\out\caltrop_quic-82b1a47fa0e0a8f3.exe)
+
+running 22 tests
+test field::tests::blinded_addresses_are_stable_within_a_run_and_unlinkable_across_runs ... ok
+test keys::tests::caltrop_keys_round_trip_and_reject_tampering ... ok
+test baseline::tests::malformed_shares_are_refused ... ok
+test keys::tests::initial_secrets_match_rfc_9001 ... ok
+test lane::tests::a_current_thread_runtime_just_runs_the_job ... ok
+test field::tests::requests_parse_strictly ... ok
+test baseline::tests::the_chain_is_two_ecdsa_certificates ... ok
+test session::tests::hmac_key_verifies_in_constant_time_and_rejects_forgeries ... ok
+test lane::tests::idle_outside_a_job_just_waits ... ok
+test baseline::tests::the_hybrid_group_agrees_and_has_the_specified_sizes ... ok
+test session::tests::tokens_seal_and_open_and_reject_other_contexts ... ok
+test keys::tests::retry_tag_matches_rfc_9001 ... ok
+test timer::tests::the_slack_rises_at_once_and_falls_slowly ... ok
+test session::tests::close_reasons_carry_the_alarm_severity ... ok
+test keys::tests::chacha20_packet_matches_rfc_9001 ... ok
+test field::tests::the_rate_limiter_allows_a_burst_then_refuses ... ok
+test timer::tests::a_dropped_timer_is_forgotten ... ok
+test lane::tests::a_waiting_job_lends_its_slot_to_the_next ... ok
+test lane::tests::never_more_jobs_than_cores_at_once ... ok
+test lane::tests::the_runtime_keeps_moving_while_a_job_blocks ... ok
+test bundle::tests::edits_to_a_bundle_are_refused ... ok
+test bundle::tests::a_bundle_round_trips_and_installs_every_family ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+
+     Running unittests src\bin\caltrop-client.rs (target\release\build\caltrop-quic/b75458e0b698ccf9\out\caltrop_client-b75458e0b698ccf9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\caltrop-ledger.rs (target\release\build\caltrop-quic/35ccee5501c50913\out\caltrop_ledger-35ccee5501c50913.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\caltrop-server.rs (target\release\build\caltrop-quic/2fa09eb7f2736430\out\caltrop_server-2fa09eb7f2736430.exe)
+
+running 1 test
+Sealed ledger: C:\Users\STRIX\AppData\Local\Temp\caltrop-seal-21196\server-1797791266.ledger (seal key 3614b88a3af49c6a)
+Sealed ledger: C:\Users\STRIX\AppData\Local\Temp\caltrop-seal-21196\server-1797791266-2.ledger (seal key a3efe07bf8a355e7)
+test tests::two_seals_in_the_same_second_both_reach_the_disk ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\loopback.rs (target\release\build\caltrop-quic/2b1e043fa0189334\out\loopback-2b1e043fa0189334.exe)
+
+running 9 tests
+test the_tls_baselines_connect_and_move_data_over_real_quic ... ok
+test a_server_below_the_pin_raises_a_critical_alarm ... ok
+Tier 0: connect 4.13 ms, first byte 4.33 ms, 9837 B sent in 19 datagrams, 79032 B received
+Tier 0m: connect 2.44 ms, first byte 2.78 ms, 9872 B sent in 20 datagrams, 67043 B received
+Tier 1: connect 10.27 ms, first byte 10.53 ms, 22964 B sent in 28 datagrams, 95036 B received
+Tier 2: connect 11.67 ms, first byte 15.37 ms, 37896 B sent in 36 datagrams, 95353 B received
+Tier 3: connect 9.95 ms, first byte 13.36 ms, 36892 B sent in 39 datagrams, 89541 B received
+test always_retry_still_completes_and_the_ledger_records_it ... ok
+test both_ends_export_the_same_keying_material ... ok
+Tier 4: connect 253.37 ms, first byte 256.95 ms, 72876 B sent in 66 datagrams, 115297 B received
+test every_tier_connects_and_moves_data_over_real_quic ... ok
+test a_handshake_through_the_emulator_pays_the_emulated_round_trips ... ok
+8 Tier 4 handshakes, 2 SQIsign-V signatures, largest batch 7
+test concurrent_tier4_handshakes_share_signatures_over_real_quic ... ok
+test the_wrong_trust_bundle_fails_closed ... ok
+test handshakes_survive_bursty_loss_without_stalling has been running for over 60 seconds
+80 handshakes over the Lossy profile, slowest 4109 ms, 322 datagrams dropped
+test handshakes_survive_bursty_loss_without_stalling ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.18s
+
+     Running tests\timer_lateness.rs (target\release\build\caltrop-quic/311b5048b72b8d1a\out\timer_lateness-311b5048b72b8d1a.exe)
+
+running 1 test
+timer lateness over 40 waits: median 99.7µs, 90th percentile 173.5µs, worst 1.3489ms
+test timers_fire_in_order_and_close_to_their_deadlines ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\timer_reset.rs (target\release\build\caltrop-quic/9bec6ec6b812b60d\out\timer_reset-9bec6ec6b812b60d.exe)
+
+running 1 test
+reset timer fired 7.4µs after its new deadline
+test a_reset_timer_fires_at_its_new_deadline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\main.rs (target\release\build\tiltyard/e25cbd997decd6c0\out\tiltyard-e25cbd997decd6c0.exe)
+
+running 7 tests
+test api::tests::the_quantum_era_has_29_scenarios_and_tier_four_tops_them ... ok
+test api::tests::csv_lines_split_like_the_client_writes_them ... ok
+test api::tests::names_from_requests_cannot_escape_the_folder ... ok
+test networks::tests::csv_tables_key_rows_by_header_and_keep_quoted_commas ... ok
+test networks::tests::an_emulated_run_names_its_profiles_from_the_sealed_ledger ... ok
+test api::tests::a_benchmark_run_reports_its_seal_rows_and_samples_and_notices_edits ... ok
+test networks::tests::a_page_load_run_reports_its_seal_and_notices_edits ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests caltrop_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests caltrop_netem
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests caltrop_pageload
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests caltrop_params
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests caltrop_quic
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

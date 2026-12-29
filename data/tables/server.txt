@@ -1,0 +1,16 @@
+nuremberg: 459349 handshakes, 24666 processor samples
+  tier 0    n   76554  computing ms: median    6.287  p10    3.474  p90   11.259
+  tier 0m   n   76554  computing ms: median    6.171  p10    3.399  p90   11.121
+  tier 1    n   76554  computing ms: median   13.660  p10    8.537  p90   20.501
+  tier 2    n   76553  computing ms: median   25.262  p10   17.272  p90   34.074
+  tier 3    n   76580  computing ms: median   25.171  p10   17.139  p90   34.001
+  tier 4    n   76554  computing ms: median  502.276  p10  405.705  p90  691.771
+  steal % over a minute: median 0.00, 99th percentile 0.00, highest 0.00
+nuremberg-dedicated: 7284 handshakes, 1814 processor samples
+  tier 0    n    1214  computing ms: median    5.155  p10    4.162  p90    7.661
+  tier 0m   n    1214  computing ms: median    5.040  p10    4.037  p90    7.747
+  tier 1    n    1214  computing ms: median   10.536  p10    9.503  p90   13.278
+  tier 2    n    1214  computing ms: median   17.364  p10   17.140  p90   18.085
+  tier 3    n    1214  computing ms: median   17.236  p10   17.005  p90   17.881
+  tier 4    n    1214  computing ms: median  291.433  p10  255.451  p90  376.939
+  steal % over a minute: median 0.00, 99th percentile 0.00, highest 0.00

@@ -1,0 +1,52 @@
+--- vendor/quinn-proto/src/connection/mod.rs
++++ vendor/quinn-proto/src/connection/mod.rs
+@@ -174,6 +174,7 @@
+     spin_enabled: bool,
+     /// Outgoing spin bit state
+     spin: bool,
++    early_auth: Vec<(SocketAddr, Option<EcnCodepoint>, u64, Packet)>,
+     /// Packet number spaces: initial, handshake, 1-RTT
+     spaces: [PacketSpace; 3],
+     /// Highest usable packet number space
+@@ -314,6 +315,7 @@
+             endpoint_events: VecDeque::new(),
+             spin_enabled: config.allow_spin && rng.random_ratio(7, 8),
+             spin: false,
++            early_auth: Vec::new(),
+             spaces: [initial_space, PacketSpace::new(now), PacketSpace::new(now)],
+             highest_space: SpaceId::Initial,
+             prev_crypto: None,
+@@ -2375,8 +2377,11 @@
+                     debug!("discarding possible duplicate packet");
+                     return;
+                 } else if self.state.is_handshake() && packet.header.is_short() {
+-                    // TODO: SHOULD buffer these to improve reordering tolerance.
+-                    trace!("dropping short packet during handshake");
++                    if let Some(number) = number {
++                        if self.early_auth.len() < 16 {
++                            self.early_auth.push((remote, ecn, number, packet));
++                        }
++                    }
+                     return;
+                 } else {
+                     if let Header::Initial(InitialHeader { ref token, .. }) = packet.header {
+@@ -2452,6 +2457,19 @@
+             self.timers.stop(Timer::Close);
+         }
+ 
++        if matches!(self.state, State::Established) && !self.early_auth.is_empty() {
++            for (remote, ecn, number, packet) in mem::take(&mut self.early_auth) {
++                let spin = match packet.header {
++                    Header::Short { spin, .. } => spin,
++                    _ => false,
++                };
++                self.on_packet_authenticated(now, SpaceId::Data, ecn, Some(number), spin, true);
++                if let Err(e) = self.process_decrypted_packet(now, remote, Some(number), packet) {
++                    warn!("early packet: {e}");
++                }
++            }
++        }
++
+         // Transmit CONNECTION_CLOSE if necessary
+         if let State::Closed(_) = self.state {
+             self.close = remote == self.path.remote;

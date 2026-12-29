@@ -1,0 +1,446 @@
+Process 0 (that is, the initial process):
+{1}new skCA: skey;
+{2}new skLeaf: skey;
+{3}let pkCA: pkey = spk(LAT,skCA) in
+{4}let leafpk: pkey = spk(LAT,skLeaf) in
+{5}let certsig: bitstring = sign(LAT,skCA,(S,leafpk)) in
+{6}out(c, (pkCA,leafpk,certsig));
+(
+    {7}!
+    {8}new eECC: skey;
+    {9}new eLAT: skey;
+    {10}new eCOD: skey;
+    {11}let ch: bitstring = (kpk(ECC,eECC),kpk(LAT,eLAT),kpk(COD,eCOD)) in
+    {12}out(c, ch);
+    {13}in(c, (ctECC: bitstring,ctLAT: bitstring,ctCOD: bitstring,leafpk_1: pkey,certsig_1: bitstring,cv: bitstring,sf: bitstring));
+    {14}if (checksig(LAT,pkCA,(S,leafpk_1),certsig_1) = true) then
+    {15}let ssECC: key = kdec(ECC,eECC,ctECC) in
+    {16}let ssLAT: key = kdec(LAT,eLAT,ctLAT) in
+    {17}let ssCOD: key = kdec(COD,eCOD,ctCOD) in
+    {18}let tr: bitstring = (ch,ctECC,ctLAT,ctCOD,leafpk_1,certsig_1) in
+    {19}if (checksig(LAT,leafpk_1,tr,cv) = true) then
+    {20}let k: key = kdf((ssECC,ssLAT,ssCOD,tr)) in
+    {21}if (sf = mac(k,(labSF,tr,cv))) then
+    {22}event ClientAccept(S,(tr,cv));
+    {23}out(c, mac(k,(labCF,tr,cv,sf)));
+    {24}out(c, senc(payload,k))
+) | (
+    {25}!
+    {26}let skLeaf_1: skey = skLeaf in
+    {27}let leafpk_2: pkey = spk(LAT,skLeaf_1) in
+    {28}in(c, ch_1: bitstring);
+    {29}let (pECC: pkey,pLAT: pkey,pCOD: pkey) = ch_1 in
+    {30}new rECC: nonce;
+    {31}new rLAT: nonce;
+    {32}new rCOD: nonce;
+    {33}let ctECC_1: bitstring = kct(ECC,pECC,rECC) in
+    {34}let ctLAT_1: bitstring = kct(LAT,pLAT,rLAT) in
+    {35}let ctCOD_1: bitstring = kct(COD,pCOD,rCOD) in
+    {36}let tr_1: bitstring = (ch_1,ctECC_1,ctLAT_1,ctCOD_1,leafpk_2,certsig) in
+    {37}let cv_1: bitstring = sign(LAT,skLeaf_1,tr_1) in
+    {38}let k_1: key = kdf((kss(ECC,pECC,rECC),kss(LAT,pLAT,rLAT),kss(COD,pCOD,rCOD),tr_1)) in
+    {39}event ServerCommit(S,(tr_1,cv_1));
+    {40}out(c, (ctECC_1,ctLAT_1,ctCOD_1,leafpk_2,certsig,cv_1,mac(k_1,(labSF,tr_1,cv_1))))
+) | (
+    0
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skCA: skey;
+{2}new skLeaf: skey;
+{4}let leafpk: pkey = spk(LAT,skLeaf) in
+{5}let certsig: bitstring = sign(LAT,skCA,(S,leafpk)) in
+{3}let pkCA: pkey = spk(LAT,skCA) in
+{6}out(c, (pkCA,leafpk,certsig));
+(
+    {7}!
+    {8}new eECC: skey;
+    {9}new eLAT: skey;
+    {10}new eCOD: skey;
+    {11}let ch: bitstring = (kpk(ECC,eECC),kpk(LAT,eLAT),kpk(COD,eCOD)) in
+    {12}out(c, ch);
+    {13}in(c, (ctECC: bitstring,ctLAT: bitstring,ctCOD: bitstring,leafpk_1: pkey,certsig_1: bitstring,cv: bitstring,sf: bitstring));
+    {14}if (checksig(LAT,pkCA,(S,leafpk_1),certsig_1) = true) then
+    {15}let ssECC: key = kdec(ECC,eECC,ctECC) in
+    {16}let ssLAT: key = kdec(LAT,eLAT,ctLAT) in
+    {17}let ssCOD: key = kdec(COD,eCOD,ctCOD) in
+    {18}let tr: bitstring = (ch,ctECC,ctLAT,ctCOD,leafpk_1,certsig_1) in
+    {19}if (checksig(LAT,leafpk_1,tr,cv) = true) then
+    {20}let k: key = kdf((ssECC,ssLAT,ssCOD,tr)) in
+    {21}if (sf = mac(k,(labSF,tr,cv))) then
+    {22}event ClientAccept(S,(tr,cv));
+    {23}out(c, mac(k,(labCF,tr,cv,sf)));
+    {24}out(c, senc(payload,k))
+) | (
+    {25}!
+    {28}in(c, ch_1: bitstring);
+    {29}let (pECC: pkey,pLAT: pkey,pCOD: pkey) = ch_1 in
+    {30}new rECC: nonce;
+    {31}new rLAT: nonce;
+    {32}new rCOD: nonce;
+    {35}let ctCOD_1: bitstring = kct(COD,pCOD,rCOD) in
+    {34}let ctLAT_1: bitstring = kct(LAT,pLAT,rLAT) in
+    {33}let ctECC_1: bitstring = kct(ECC,pECC,rECC) in
+    {26}let skLeaf_1: skey = skLeaf in
+    {27}let leafpk_2: pkey = spk(LAT,skLeaf_1) in
+    {36}let tr_1: bitstring = (ch_1,ctECC_1,ctLAT_1,ctCOD_1,leafpk_2,certsig) in
+    {37}let cv_1: bitstring = sign(LAT,skLeaf_1,tr_1) in
+    {39}event ServerCommit(S,(tr_1,cv_1));
+    {38}let k_1: key = kdf((kss(ECC,pECC,rECC),kss(LAT,pLAT,rLAT),kss(COD,pCOD,rCOD),tr_1)) in
+    {40}out(c, (ctECC_1,ctLAT_1,ctCOD_1,leafpk_2,certsig,cv_1,mac(k_1,(labSF,tr_1,cv_1))))
+) | (
+    0
+)
+
+-- Query not event(ClientAccept(h,t)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 125 rules (47 with conclusion selected). Queue: 49 rules.
+400 rules inserted. Base: 131 rules (50 with conclusion selected). Queue: 49 rules.
+Starting query not event(ClientAccept(h,t))
+goal reachable: event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))
+Abbreviations:
+eECC_1 = eECC[!1 = @sid]
+eLAT_1 = eLAT[!1 = @sid]
+eCOD_1 = eCOD[!1 = @sid]
+rECC_1 = rECC[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rLAT_1 = rLAT[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rCOD_1 = rCOD[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+eECC_1 = eECC[!1 = @sid]
+eLAT_1 = eLAT[!1 = @sid]
+eCOD_1 = eCOD[!1 = @sid]
+rECC_1 = rECC[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rLAT_1 = rLAT[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rCOD_1 = rCOD[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+
+1. The message (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)) may be sent to the attacker at output {12}.
+attacker((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1))).
+
+2. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 3-proj-3-tuple the attacker may obtain kpk(COD,eCOD_1).
+attacker(kpk(COD,eCOD_1)).
+
+3. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 2-proj-3-tuple the attacker may obtain kpk(LAT,eLAT_1).
+attacker(kpk(LAT,eLAT_1)).
+
+4. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 1-proj-3-tuple the attacker may obtain kpk(ECC,eECC_1).
+attacker(kpk(ECC,eECC_1)).
+
+5. By 4, the attacker may know kpk(ECC,eECC_1).
+By 3, the attacker may know kpk(LAT,eLAT_1).
+By 2, the attacker may know kpk(COD,eCOD_1).
+Using the function 3-tuple the attacker may obtain (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+attacker((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1))).
+
+6. The message (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)) that the attacker may have by 5 may be received at input {28}.
+So the message (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) may be sent to the attacker at output {40}.
+attacker((kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))).
+
+7. By 6, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 7-proj-7-tuple the attacker may obtain mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))).
+attacker(mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+8. By 6, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 6-proj-7-tuple the attacker may obtain sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+attacker(sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))).
+
+9. The message (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))) may be sent to the attacker at output {6}.
+attacker((spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+
+10. By 9, the attacker may know (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+Using the function 3-proj-3-tuple the attacker may obtain sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))).
+attacker(sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+
+11. By 9, the attacker may know (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+Using the function 2-proj-3-tuple the attacker may obtain spk(LAT,skLeaf[]).
+attacker(spk(LAT,skLeaf[])).
+
+12. By 6, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 3-proj-7-tuple the attacker may obtain kct(COD,kpk(COD,eCOD_1),rCOD_1).
+attacker(kct(COD,kpk(COD,eCOD_1),rCOD_1)).
+
+13. By 6, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 2-proj-7-tuple the attacker may obtain kct(LAT,kpk(LAT,eLAT_1),rLAT_1).
+attacker(kct(LAT,kpk(LAT,eLAT_1),rLAT_1)).
+
+14. By 6, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 1-proj-7-tuple the attacker may obtain kct(ECC,kpk(ECC,eECC_1),rECC_1).
+attacker(kct(ECC,kpk(ECC,eECC_1),rECC_1)).
+
+15. By 14, the attacker may know kct(ECC,kpk(ECC,eECC_1),rECC_1).
+By 13, the attacker may know kct(LAT,kpk(LAT,eLAT_1),rLAT_1).
+By 12, the attacker may know kct(COD,kpk(COD,eCOD_1),rCOD_1).
+By 11, the attacker may know spk(LAT,skLeaf[]).
+By 10, the attacker may know sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))).
+By 8, the attacker may know sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+By 7, the attacker may know mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))).
+Using the function 7-tuple the attacker may obtain (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+attacker((kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))).
+
+16. The message (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) that the attacker may have by 15 may be received at input {13}.
+So event ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))) may be executed at {22}.
+event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+17. By 16, event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+The goal is reached, represented in the following fact:
+event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skCA: skey creating skCA_1 at {1}
+
+new skLeaf: skey creating skLeaf_2 at {2}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(LAT,skCA_1), ~M_1 = spk(LAT,skLeaf_2), ~M_2 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))) at {6}
+
+new eECC: skey creating eECC_2 at {8} in copy a
+
+new eLAT: skey creating eLAT_2 at {9} in copy a
+
+new eCOD: skey creating eCOD_2 at {10} in copy a
+
+out(c, (~M_3,~M_4,~M_5)) with ~M_3 = kpk(ECC,eECC_2), ~M_4 = kpk(LAT,eLAT_2), ~M_5 = kpk(COD,eCOD_2) at {12} in copy a
+
+in(c, (~M_3,~M_4,~M_5)) with ~M_3 = kpk(ECC,eECC_2), ~M_4 = kpk(LAT,eLAT_2), ~M_5 = kpk(COD,eCOD_2) at {28} in copy a_1
+
+new rECC: nonce creating rECC_2 at {30} in copy a_1
+
+new rLAT: nonce creating rLAT_2 at {31} in copy a_1
+
+new rCOD: nonce creating rCOD_2 at {32} in copy a_1
+
+event ServerCommit(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {39} in copy a_1
+
+out(c, (~M_6,~M_7,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_6 = kct(ECC,kpk(ECC,eECC_2),rECC_2), ~M_7 = kct(LAT,kpk(LAT,eLAT_2),rLAT_2), ~M_8 = kct(COD,kpk(COD,eCOD_2),rCOD_2), ~M_9 = spk(LAT,skLeaf_2), ~M_10 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))), ~M_11 = sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))), ~M_12 = mac(kdf((kss(ECC,kpk(ECC,eECC_2),rECC_2),kss(LAT,kpk(LAT,eLAT_2),rLAT_2),kss(COD,kpk(COD,eCOD_2),rCOD_2),((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))))),(labSF,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {40} in copy a_1
+
+in(c, (~M_6,~M_7,~M_8,~M_1,~M_2,~M_11,~M_12)) with ~M_6 = kct(ECC,kpk(ECC,eECC_2),rECC_2), ~M_7 = kct(LAT,kpk(LAT,eLAT_2),rLAT_2), ~M_8 = kct(COD,kpk(COD,eCOD_2),rCOD_2), ~M_1 = spk(LAT,skLeaf_2), ~M_2 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))), ~M_11 = sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))), ~M_12 = mac(kdf((kss(ECC,kpk(ECC,eECC_2),rECC_2),kss(LAT,kpk(LAT,eLAT_2),rLAT_2),kss(COD,kpk(COD,eCOD_2),rCOD_2),((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))))),(labSF,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {13} in copy a
+
+event ClientAccept(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {22} in copy a (goal)
+
+The event ClientAccept(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) is executed at {22} in copy a.
+A trace has been found.
+RESULT not event(ClientAccept(h,t)) is false.
+-- Query not event(ServerCommit(h,t)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 110 rules (48 with conclusion selected). Queue: 34 rules.
+400 rules inserted. Base: 168 rules (50 with conclusion selected). Queue: 8 rules.
+Starting query not event(ServerCommit(h,t))
+goal reachable: attacker(pECC_1) && attacker(pLAT_1) && attacker(pCOD_1) -> event(ServerCommit(S,(((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))
+Abbreviations:
+rECC_1 = rECC[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+rLAT_1 = rLAT[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+rCOD_1 = rCOD[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+
+Derivation:
+Abbreviations:
+rECC_1 = rECC[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+rLAT_1 = rLAT[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+rCOD_1 = rCOD[ch_1 = (pECC_1,pLAT_1,pCOD_1),!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(pCOD_1).
+
+2. We assume as hypothesis that
+attacker(pLAT_1).
+
+3. We assume as hypothesis that
+attacker(pECC_1).
+
+4. By 3, the attacker may know pECC_1.
+By 2, the attacker may know pLAT_1.
+By 1, the attacker may know pCOD_1.
+Using the function 3-tuple the attacker may obtain (pECC_1,pLAT_1,pCOD_1).
+attacker((pECC_1,pLAT_1,pCOD_1)).
+
+5. The message (pECC_1,pLAT_1,pCOD_1) that the attacker may have by 4 may be received at input {28}.
+So event ServerCommit(S,(((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))) may be executed at {39}.
+event(ServerCommit(S,(((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+6. By 5, event(ServerCommit(S,(((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+The goal is reached, represented in the following fact:
+event(ServerCommit(S,(((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((pECC_1,pLAT_1,pCOD_1),kct(ECC,pECC_1,rECC_1),kct(LAT,pLAT_1,rLAT_1),kct(COD,pCOD_1,rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skCA: skey creating skCA_1 at {1}
+
+new skLeaf: skey creating skLeaf_2 at {2}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(LAT,skCA_1), ~M_1 = spk(LAT,skLeaf_2), ~M_2 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))) at {6}
+
+in(c, (a,a_1,a_2)) at {28} in copy a_3
+
+new rECC: nonce creating rECC_2 at {30} in copy a_3
+
+new rLAT: nonce creating rLAT_2 at {31} in copy a_3
+
+new rCOD: nonce creating rCOD_2 at {32} in copy a_3
+
+event ServerCommit(S,(((a,a_1,a_2),kct(ECC,a,rECC_2),kct(LAT,a_1,rLAT_2),kct(COD,a_2,rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((a,a_1,a_2),kct(ECC,a,rECC_2),kct(LAT,a_1,rLAT_2),kct(COD,a_2,rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {39} in copy a_3 (goal)
+
+The event ServerCommit(S,(((a,a_1,a_2),kct(ECC,a,rECC_2),kct(LAT,a_1,rLAT_2),kct(COD,a_2,rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((a,a_1,a_2),kct(ECC,a,rECC_2),kct(LAT,a_1,rLAT_2),kct(COD,a_2,rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) is executed at {39} in copy a_3.
+A trace has been found.
+RESULT not event(ServerCommit(h,t)) is false.
+-- Query not (event(ClientAccept(h,t)) && event(ServerCommit(h,t))) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 126 rules (48 with conclusion selected). Queue: 49 rules.
+400 rules inserted. Base: 132 rules (51 with conclusion selected). Queue: 49 rules.
+Starting query not (event(ClientAccept(h,t)) && event(ServerCommit(h,t)))
+goal reachable: event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) && event(ServerCommit(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))
+Abbreviations:
+eECC_1 = eECC[!1 = @sid]
+eLAT_1 = eLAT[!1 = @sid]
+eCOD_1 = eCOD[!1 = @sid]
+rECC_1 = rECC[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rLAT_1 = rLAT[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rCOD_1 = rCOD[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+eECC_1 = eECC[!1 = @sid]
+eLAT_1 = eLAT[!1 = @sid]
+eCOD_1 = eCOD[!1 = @sid]
+rECC_1 = rECC[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rLAT_1 = rLAT[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+rCOD_1 = rCOD[ch_1 = (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),!1 = @sid_1]
+
+1. The message (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)) may be sent to the attacker at output {12}.
+attacker((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1))).
+
+2. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 3-proj-3-tuple the attacker may obtain kpk(COD,eCOD_1).
+attacker(kpk(COD,eCOD_1)).
+
+3. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 2-proj-3-tuple the attacker may obtain kpk(LAT,eLAT_1).
+attacker(kpk(LAT,eLAT_1)).
+
+4. By 1, the attacker may know (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+Using the function 1-proj-3-tuple the attacker may obtain kpk(ECC,eECC_1).
+attacker(kpk(ECC,eECC_1)).
+
+5. By 4, the attacker may know kpk(ECC,eECC_1).
+By 3, the attacker may know kpk(LAT,eLAT_1).
+By 2, the attacker may know kpk(COD,eCOD_1).
+Using the function 3-tuple the attacker may obtain (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)).
+attacker((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1))).
+
+6. The message (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)) that the attacker may have by 5 may be received at input {28}.
+So event ServerCommit(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))) may be executed at {39}.
+event(ServerCommit(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+7. The message (kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)) that the attacker may have by 5 may be received at input {28}.
+So the message (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) may be sent to the attacker at output {40}.
+attacker((kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))).
+
+8. By 7, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 7-proj-7-tuple the attacker may obtain mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))).
+attacker(mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+9. By 7, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 6-proj-7-tuple the attacker may obtain sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+attacker(sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))).
+
+10. The message (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))) may be sent to the attacker at output {6}.
+attacker((spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+
+11. By 10, the attacker may know (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+Using the function 3-proj-3-tuple the attacker may obtain sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))).
+attacker(sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+
+12. By 10, the attacker may know (spk(LAT,skCA[]),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))).
+Using the function 2-proj-3-tuple the attacker may obtain spk(LAT,skLeaf[]).
+attacker(spk(LAT,skLeaf[])).
+
+13. By 7, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 3-proj-7-tuple the attacker may obtain kct(COD,kpk(COD,eCOD_1),rCOD_1).
+attacker(kct(COD,kpk(COD,eCOD_1),rCOD_1)).
+
+14. By 7, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 2-proj-7-tuple the attacker may obtain kct(LAT,kpk(LAT,eLAT_1),rLAT_1).
+attacker(kct(LAT,kpk(LAT,eLAT_1),rLAT_1)).
+
+15. By 7, the attacker may know (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+Using the function 1-proj-7-tuple the attacker may obtain kct(ECC,kpk(ECC,eECC_1),rECC_1).
+attacker(kct(ECC,kpk(ECC,eECC_1),rECC_1)).
+
+16. By 15, the attacker may know kct(ECC,kpk(ECC,eECC_1),rECC_1).
+By 14, the attacker may know kct(LAT,kpk(LAT,eLAT_1),rLAT_1).
+By 13, the attacker may know kct(COD,kpk(COD,eCOD_1),rCOD_1).
+By 12, the attacker may know spk(LAT,skLeaf[]).
+By 11, the attacker may know sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))).
+By 9, the attacker may know sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))).
+By 8, the attacker may know mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))).
+Using the function 7-tuple the attacker may obtain (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+attacker((kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))))).
+
+17. The message (kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))),mac(kdf((kss(ECC,kpk(ECC,eECC_1),rECC_1),kss(LAT,kpk(LAT,eLAT_1),rLAT_1),kss(COD,kpk(COD,eCOD_1),rCOD_1),((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))),(labSF,((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) that the attacker may have by 16 may be received at input {13}.
+So event ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[]))))))) may be executed at {22}.
+event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+18. By 17, event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+By 6, event(ServerCommit(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+The goals are reached, combined in the following fact:
+event(ClientAccept(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))) && event(ServerCommit(S,(((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))),sign(LAT,skLeaf[],((kpk(ECC,eECC_1),kpk(LAT,eLAT_1),kpk(COD,eCOD_1)),kct(ECC,kpk(ECC,eECC_1),rECC_1),kct(LAT,kpk(LAT,eLAT_1),rLAT_1),kct(COD,kpk(COD,eCOD_1),rCOD_1),spk(LAT,skLeaf[]),sign(LAT,skCA[],(S,spk(LAT,skLeaf[])))))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skCA: skey creating skCA_1 at {1}
+
+new skLeaf: skey creating skLeaf_2 at {2}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(LAT,skCA_1), ~M_1 = spk(LAT,skLeaf_2), ~M_2 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))) at {6}
+
+new eECC: skey creating eECC_2 at {8} in copy a
+
+new eLAT: skey creating eLAT_2 at {9} in copy a
+
+new eCOD: skey creating eCOD_2 at {10} in copy a
+
+out(c, (~M_3,~M_4,~M_5)) with ~M_3 = kpk(ECC,eECC_2), ~M_4 = kpk(LAT,eLAT_2), ~M_5 = kpk(COD,eCOD_2) at {12} in copy a
+
+in(c, (~M_3,~M_4,~M_5)) with ~M_3 = kpk(ECC,eECC_2), ~M_4 = kpk(LAT,eLAT_2), ~M_5 = kpk(COD,eCOD_2) at {28} in copy a_1
+
+new rECC: nonce creating rECC_2 at {30} in copy a_1
+
+new rLAT: nonce creating rLAT_2 at {31} in copy a_1
+
+new rCOD: nonce creating rCOD_2 at {32} in copy a_1
+
+event ServerCommit(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {39} in copy a_1 (goal)
+
+out(c, (~M_6,~M_7,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_6 = kct(ECC,kpk(ECC,eECC_2),rECC_2), ~M_7 = kct(LAT,kpk(LAT,eLAT_2),rLAT_2), ~M_8 = kct(COD,kpk(COD,eCOD_2),rCOD_2), ~M_9 = spk(LAT,skLeaf_2), ~M_10 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))), ~M_11 = sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))), ~M_12 = mac(kdf((kss(ECC,kpk(ECC,eECC_2),rECC_2),kss(LAT,kpk(LAT,eLAT_2),rLAT_2),kss(COD,kpk(COD,eCOD_2),rCOD_2),((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))))),(labSF,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {40} in copy a_1
+
+in(c, (~M_6,~M_7,~M_8,~M_1,~M_2,~M_11,~M_12)) with ~M_6 = kct(ECC,kpk(ECC,eECC_2),rECC_2), ~M_7 = kct(LAT,kpk(LAT,eLAT_2),rLAT_2), ~M_8 = kct(COD,kpk(COD,eCOD_2),rCOD_2), ~M_1 = spk(LAT,skLeaf_2), ~M_2 = sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))), ~M_11 = sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))), ~M_12 = mac(kdf((kss(ECC,kpk(ECC,eECC_2),rECC_2),kss(LAT,kpk(LAT,eLAT_2),rLAT_2),kss(COD,kpk(COD,eCOD_2),rCOD_2),((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))))),(labSF,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {13} in copy a
+
+event ClientAccept(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) at {22} in copy a (goal)
+
+The event ClientAccept(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) is executed at {22} in copy a.
+The event ServerCommit(S,(((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2)))),sign(LAT,skLeaf_2,((kpk(ECC,eECC_2),kpk(LAT,eLAT_2),kpk(COD,eCOD_2)),kct(ECC,kpk(ECC,eECC_2),rECC_2),kct(LAT,kpk(LAT,eLAT_2),rLAT_2),kct(COD,kpk(COD,eCOD_2),rCOD_2),spk(LAT,skLeaf_2),sign(LAT,skCA_1,(S,spk(LAT,skLeaf_2))))))) is executed at {39} in copy a_1.
+A trace has been found.
+RESULT not (event(ClientAccept(h,t)) && event(ServerCommit(h,t))) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(ClientAccept(h,t)) is false.
+
+Query not event(ServerCommit(h,t)) is false.
+
+Query not (event(ClientAccept(h,t)) && event(ServerCommit(h,t))) is false.
+
+--------------------------------------------------------------
+

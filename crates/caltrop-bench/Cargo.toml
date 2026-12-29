@@ -1,0 +1,19 @@
+[package]
+name = "caltrop-bench"
+description = "Timings and server capacity for every Caltrop algorithm and tier, with statistics and a sealed record"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+caltrop-core = { path = "../caltrop-core" }
+caltrop-netem = { path = "../caltrop-netem" }
+caltrop-quic = { path = "../caltrop-quic" }
+rand = "0.10"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[lints]
+workspace = true

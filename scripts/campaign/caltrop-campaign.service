@@ -1,0 +1,16 @@
+[Unit]
+Description=Caltrop field campaign, one slot from this vantage point
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=caltrop
+Group=caltrop
+ExecStart=/opt/caltrop/campaign.sh
+TimeoutStartSec=55min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/caltrop/data /opt/caltrop/run

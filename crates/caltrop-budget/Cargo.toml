@@ -1,0 +1,15 @@
+[package]
+name = "caltrop-budget"
+description = "Byte budget for every Caltrop tier, with QUIC amplification and TCP initial-window checks"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+caltrop-params = { path = "../caltrop-params" }
+
+[lints]
+workspace = true

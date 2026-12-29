@@ -1,0 +1,25 @@
+{
+  "title": "Caltrop, Code and Data for a Tiered Cross-Family Authenticated Key Exchange for Post-Quantum QUIC",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "publication_date": "2027-01-01",
+  "language": "eng",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Junaid, Muhammad Shaheer Bin",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0002-4088-6232"
+    }
+  ],
+  "description": "<p>Caltrop is a post-quantum authenticated key exchange for QUIC that spreads session secrecy and server authentication across unrelated mathematical families, so that a connection survives a cryptanalytic break of one of them. This record holds the Rust implementation with its control room Tiltyard, the protocol specification, the ProVerif models with ProVerif's full output, and the measurements behind the paper <em>A Tiered Cross-Family Authenticated Key Exchange for Post-Quantum QUIC with Symbolic Security Analysis and Wide-Area Performance Evaluation</em>.</p><p>The measurements cover 534,800 connections from Al-Khobar, Helsinki, Ashburn and Singapore to a server in Nuremberg over eight days, computing times and server capacity on a laptop, 3,500 page loads in Chrome, and 7,000 handshakes over emulated networks. Every run of the campaign comes with a hash-chained ledger that is sealed with ML-DSA-87.</p>",
+  "keywords": [
+    "post-quantum cryptography",
+    "authenticated key exchange",
+    "QUIC",
+    "cryptographic diversity",
+    "KEM authentication",
+    "ProVerif",
+    "network measurement"
+  ]
+}

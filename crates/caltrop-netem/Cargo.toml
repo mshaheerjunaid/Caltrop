@@ -1,0 +1,18 @@
+[package]
+name = "caltrop-netem"
+description = "A userspace link emulator for Caltrop's lab measurements: delay, jitter, bursty loss, bandwidth and MTU on UDP, plus a probe that measures a real path into a profile"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+caltrop-core = { path = "../caltrop-core" }
+rand = "0.10"
+socket2 = "0.6"
+tokio = { version = "1", features = ["rt", "signal", "macros"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,271 @@
+group,subject,measure,unit,round,value
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,1,24110.001884
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,2,22521.729950
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,3,23588.382722
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,4,26824.259189
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,5,24188.366907
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,6,24900.785931
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,7,23753.850722
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,8,26200.515823
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,9,24264.482863
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,10,24473.251501
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,11,24253.448537
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,12,23618.850795
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,13,24185.624669
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,14,27059.022493
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,15,25926.676119
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,16,25984.571661
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,17,25233.608012
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,18,25927.726462
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,19,24640.973318
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,20,22787.153742
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,21,24066.483661
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,22,23895.754770
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,23,27071.612876
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,24,24002.400240
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,25,22931.670787
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,26,24649.514713
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,27,25407.916154
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,28,21462.105969
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,29,27569.570087
+capacity,TLS 1.3 X25519MLKEM768,server handshakes per second with 64 at once,per s,30,24626.750808
+capacity,Tier 0,server handshakes per second with 64 at once,per s,1,8633.015890
+capacity,Tier 0,server handshakes per second with 64 at once,per s,2,6971.449735
+capacity,Tier 0,server handshakes per second with 64 at once,per s,3,6712.746877
+capacity,Tier 0,server handshakes per second with 64 at once,per s,4,7821.092509
+capacity,Tier 0,server handshakes per second with 64 at once,per s,5,8420.166298
+capacity,Tier 0,server handshakes per second with 64 at once,per s,6,7493.004578
+capacity,Tier 0,server handshakes per second with 64 at once,per s,7,8189.169823
+capacity,Tier 0,server handshakes per second with 64 at once,per s,8,8253.059435
+capacity,Tier 0,server handshakes per second with 64 at once,per s,9,8466.840413
+capacity,Tier 0,server handshakes per second with 64 at once,per s,10,8623.477417
+capacity,Tier 0,server handshakes per second with 64 at once,per s,11,7877.504800
+capacity,Tier 0,server handshakes per second with 64 at once,per s,12,8446.837715
+capacity,Tier 0,server handshakes per second with 64 at once,per s,13,7211.267606
+capacity,Tier 0,server handshakes per second with 64 at once,per s,14,6893.951635
+capacity,Tier 0,server handshakes per second with 64 at once,per s,15,8768.684834
+capacity,Tier 0,server handshakes per second with 64 at once,per s,16,8092.865633
+capacity,Tier 0,server handshakes per second with 64 at once,per s,17,8744.483461
+capacity,Tier 0,server handshakes per second with 64 at once,per s,18,7620.226940
+capacity,Tier 0,server handshakes per second with 64 at once,per s,19,8810.330112
+capacity,Tier 0,server handshakes per second with 64 at once,per s,20,8426.596445
+capacity,Tier 0,server handshakes per second with 64 at once,per s,21,7943.797632
+capacity,Tier 0,server handshakes per second with 64 at once,per s,22,7772.744386
+capacity,Tier 0,server handshakes per second with 64 at once,per s,23,7911.490203
+capacity,Tier 0,server handshakes per second with 64 at once,per s,24,8206.075060
+capacity,Tier 0,server handshakes per second with 64 at once,per s,25,8087.036733
+capacity,Tier 0,server handshakes per second with 64 at once,per s,26,8081.216223
+capacity,Tier 0,server handshakes per second with 64 at once,per s,27,8559.926171
+capacity,Tier 0,server handshakes per second with 64 at once,per s,28,8394.213239
+capacity,Tier 0,server handshakes per second with 64 at once,per s,29,8291.659109
+capacity,Tier 0,server handshakes per second with 64 at once,per s,30,7511.472601
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,1,8393.002334
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,2,8705.587899
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,3,8502.949461
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,4,7817.080321
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,5,8039.191056
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,6,7613.971638
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,7,8511.996595
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,8,7024.784317
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,9,7123.775601
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,10,7749.779010
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,11,8686.800136
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,12,8364.154371
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,13,7591.123130
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,14,7370.215118
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,15,8005.403647
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,16,8570.127748
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,17,8048.897050
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,18,9128.251940
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,19,8832.946892
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,20,8026.286087
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,21,8966.473794
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,22,7608.721497
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,23,7235.399191
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,24,7748.746882
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,25,8272.581562
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,26,8719.227258
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,27,8964.589870
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,28,8528.557341
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,29,7802.784619
+capacity,Tier 0m,server handshakes per second with 64 at once,per s,30,7281.581013
+capacity,Tier 1,server handshakes per second with 64 at once,per s,1,3958.509868
+capacity,Tier 1,server handshakes per second with 64 at once,per s,2,4469.554651
+capacity,Tier 1,server handshakes per second with 64 at once,per s,3,4402.861860
+capacity,Tier 1,server handshakes per second with 64 at once,per s,4,4472.021913
+capacity,Tier 1,server handshakes per second with 64 at once,per s,5,4388.340727
+capacity,Tier 1,server handshakes per second with 64 at once,per s,6,4446.513308
+capacity,Tier 1,server handshakes per second with 64 at once,per s,7,4336.954238
+capacity,Tier 1,server handshakes per second with 64 at once,per s,8,4264.733321
+capacity,Tier 1,server handshakes per second with 64 at once,per s,9,3867.840717
+capacity,Tier 1,server handshakes per second with 64 at once,per s,10,4232.132466
+capacity,Tier 1,server handshakes per second with 64 at once,per s,11,4150.642377
+capacity,Tier 1,server handshakes per second with 64 at once,per s,12,4616.405551
+capacity,Tier 1,server handshakes per second with 64 at once,per s,13,4260.418054
+capacity,Tier 1,server handshakes per second with 64 at once,per s,14,4241.247457
+capacity,Tier 1,server handshakes per second with 64 at once,per s,15,4236.222349
+capacity,Tier 1,server handshakes per second with 64 at once,per s,16,3934.393980
+capacity,Tier 1,server handshakes per second with 64 at once,per s,17,4085.723588
+capacity,Tier 1,server handshakes per second with 64 at once,per s,18,4259.822552
+capacity,Tier 1,server handshakes per second with 64 at once,per s,19,4433.637453
+capacity,Tier 1,server handshakes per second with 64 at once,per s,20,4458.097368
+capacity,Tier 1,server handshakes per second with 64 at once,per s,21,4175.937465
+capacity,Tier 1,server handshakes per second with 64 at once,per s,22,3997.826182
+capacity,Tier 1,server handshakes per second with 64 at once,per s,23,4216.046008
+capacity,Tier 1,server handshakes per second with 64 at once,per s,24,4101.118196
+capacity,Tier 1,server handshakes per second with 64 at once,per s,25,4578.197764
+capacity,Tier 1,server handshakes per second with 64 at once,per s,26,4376.307764
+capacity,Tier 1,server handshakes per second with 64 at once,per s,27,4469.804376
+capacity,Tier 1,server handshakes per second with 64 at once,per s,28,4254.725072
+capacity,Tier 1,server handshakes per second with 64 at once,per s,29,4515.596447
+capacity,Tier 1,server handshakes per second with 64 at once,per s,30,4143.923648
+capacity,Tier 2,server handshakes per second with 64 at once,per s,1,2523.519995
+capacity,Tier 2,server handshakes per second with 64 at once,per s,2,2477.096533
+capacity,Tier 2,server handshakes per second with 64 at once,per s,3,2581.175968
+capacity,Tier 2,server handshakes per second with 64 at once,per s,4,2533.559770
+capacity,Tier 2,server handshakes per second with 64 at once,per s,5,2514.329715
+capacity,Tier 2,server handshakes per second with 64 at once,per s,6,2536.079696
+capacity,Tier 2,server handshakes per second with 64 at once,per s,7,2560.389179
+capacity,Tier 2,server handshakes per second with 64 at once,per s,8,2551.305152
+capacity,Tier 2,server handshakes per second with 64 at once,per s,9,2479.149961
+capacity,Tier 2,server handshakes per second with 64 at once,per s,10,2514.379106
+capacity,Tier 2,server handshakes per second with 64 at once,per s,11,2548.734593
+capacity,Tier 2,server handshakes per second with 64 at once,per s,12,2511.990831
+capacity,Tier 2,server handshakes per second with 64 at once,per s,13,2537.316391
+capacity,Tier 2,server handshakes per second with 64 at once,per s,14,2570.611484
+capacity,Tier 2,server handshakes per second with 64 at once,per s,15,2525.930253
+capacity,Tier 2,server handshakes per second with 64 at once,per s,16,2504.402270
+capacity,Tier 2,server handshakes per second with 64 at once,per s,17,2483.729631
+capacity,Tier 2,server handshakes per second with 64 at once,per s,18,2323.436944
+capacity,Tier 2,server handshakes per second with 64 at once,per s,19,2487.136839
+capacity,Tier 2,server handshakes per second with 64 at once,per s,20,2560.798969
+capacity,Tier 2,server handshakes per second with 64 at once,per s,21,2473.143210
+capacity,Tier 2,server handshakes per second with 64 at once,per s,22,2460.393432
+capacity,Tier 2,server handshakes per second with 64 at once,per s,23,2444.754283
+capacity,Tier 2,server handshakes per second with 64 at once,per s,24,2551.752735
+capacity,Tier 2,server handshakes per second with 64 at once,per s,25,2511.024969
+capacity,Tier 2,server handshakes per second with 64 at once,per s,26,2286.849543
+capacity,Tier 2,server handshakes per second with 64 at once,per s,27,2422.884141
+capacity,Tier 2,server handshakes per second with 64 at once,per s,28,2453.037742
+capacity,Tier 2,server handshakes per second with 64 at once,per s,29,2551.467891
+capacity,Tier 2,server handshakes per second with 64 at once,per s,30,2543.608984
+capacity,Tier 3,server handshakes per second with 64 at once,per s,1,2208.366258
+capacity,Tier 3,server handshakes per second with 64 at once,per s,2,2554.798430
+capacity,Tier 3,server handshakes per second with 64 at once,per s,3,2527.646130
+capacity,Tier 3,server handshakes per second with 64 at once,per s,4,2485.214913
+capacity,Tier 3,server handshakes per second with 64 at once,per s,5,2517.415401
+capacity,Tier 3,server handshakes per second with 64 at once,per s,6,2536.964364
+capacity,Tier 3,server handshakes per second with 64 at once,per s,7,2458.021600
+capacity,Tier 3,server handshakes per second with 64 at once,per s,8,2568.094634
+capacity,Tier 3,server handshakes per second with 64 at once,per s,9,2348.675567
+capacity,Tier 3,server handshakes per second with 64 at once,per s,10,2615.329920
+capacity,Tier 3,server handshakes per second with 64 at once,per s,11,2574.872463
+capacity,Tier 3,server handshakes per second with 64 at once,per s,12,2520.945512
+capacity,Tier 3,server handshakes per second with 64 at once,per s,13,2568.661527
+capacity,Tier 3,server handshakes per second with 64 at once,per s,14,2445.081184
+capacity,Tier 3,server handshakes per second with 64 at once,per s,15,2551.630651
+capacity,Tier 3,server handshakes per second with 64 at once,per s,16,2481.158701
+capacity,Tier 3,server handshakes per second with 64 at once,per s,17,2626.115073
+capacity,Tier 3,server handshakes per second with 64 at once,per s,18,2567.754619
+capacity,Tier 3,server handshakes per second with 64 at once,per s,19,2544.923871
+capacity,Tier 3,server handshakes per second with 64 at once,per s,20,2536.029450
+capacity,Tier 3,server handshakes per second with 64 at once,per s,21,2251.483693
+capacity,Tier 3,server handshakes per second with 64 at once,per s,22,2351.627032
+capacity,Tier 3,server handshakes per second with 64 at once,per s,23,2553.147353
+capacity,Tier 3,server handshakes per second with 64 at once,per s,24,2570.363706
+capacity,Tier 3,server handshakes per second with 64 at once,per s,25,2449.723258
+capacity,Tier 3,server handshakes per second with 64 at once,per s,26,2459.013244
+capacity,Tier 3,server handshakes per second with 64 at once,per s,27,2487.755578
+capacity,Tier 3,server handshakes per second with 64 at once,per s,28,2600.896497
+capacity,Tier 3,server handshakes per second with 64 at once,per s,29,2577.558327
+capacity,Tier 3,server handshakes per second with 64 at once,per s,30,2552.811283
+capacity,Tier 4,server handshakes per second with 64 at once,per s,1,53.206830
+capacity,Tier 4,server handshakes per second with 64 at once,per s,2,48.761009
+capacity,Tier 4,server handshakes per second with 64 at once,per s,3,57.253218
+capacity,Tier 4,server handshakes per second with 64 at once,per s,4,53.948672
+capacity,Tier 4,server handshakes per second with 64 at once,per s,5,52.676211
+capacity,Tier 4,server handshakes per second with 64 at once,per s,6,55.473549
+capacity,Tier 4,server handshakes per second with 64 at once,per s,7,50.128442
+capacity,Tier 4,server handshakes per second with 64 at once,per s,8,51.269209
+capacity,Tier 4,server handshakes per second with 64 at once,per s,9,57.576407
+capacity,Tier 4,server handshakes per second with 64 at once,per s,10,52.518315
+capacity,Tier 4,server handshakes per second with 64 at once,per s,11,50.125466
+capacity,Tier 4,server handshakes per second with 64 at once,per s,12,52.813264
+capacity,Tier 4,server handshakes per second with 64 at once,per s,13,54.136040
+capacity,Tier 4,server handshakes per second with 64 at once,per s,14,53.349912
+capacity,Tier 4,server handshakes per second with 64 at once,per s,15,50.881838
+capacity,Tier 4,server handshakes per second with 64 at once,per s,16,55.813553
+capacity,Tier 4,server handshakes per second with 64 at once,per s,17,54.467153
+capacity,Tier 4,server handshakes per second with 64 at once,per s,18,57.513325
+capacity,Tier 4,server handshakes per second with 64 at once,per s,19,52.676471
+capacity,Tier 4,server handshakes per second with 64 at once,per s,20,54.104073
+capacity,Tier 4,server handshakes per second with 64 at once,per s,21,51.451528
+capacity,Tier 4,server handshakes per second with 64 at once,per s,22,53.115304
+capacity,Tier 4,server handshakes per second with 64 at once,per s,23,53.572458
+capacity,Tier 4,server handshakes per second with 64 at once,per s,24,52.044719
+capacity,Tier 4,server handshakes per second with 64 at once,per s,25,51.495953
+capacity,Tier 4,server handshakes per second with 64 at once,per s,26,53.880032
+capacity,Tier 4,server handshakes per second with 64 at once,per s,27,49.703696
+capacity,Tier 4,server handshakes per second with 64 at once,per s,28,55.766724
+capacity,Tier 4,server handshakes per second with 64 at once,per s,29,53.388724
+capacity,Tier 4,server handshakes per second with 64 at once,per s,30,55.172913
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,1,143.269587
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,2,131.575377
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,3,120.105084
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,4,132.481121
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,5,126.621998
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,6,128.179349
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,7,126.151999
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,8,129.620726
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,9,132.246679
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,10,123.686794
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,11,127.843724
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,12,130.963896
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,13,125.643580
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,14,131.984479
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,15,118.256995
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,16,127.807930
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,17,123.698580
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,18,115.438741
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,19,147.843563
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,20,128.858429
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,21,137.918877
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,22,140.025226
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,23,145.202388
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,24,140.781589
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,25,141.924213
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,26,124.718628
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,27,133.917969
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,28,133.026016
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,29,113.470731
+capacity,Tier 4 with batch signing,server handshakes per second with 64 at once,per s,30,136.785836
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,1,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,2,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,3,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,4,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,5,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,6,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,7,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,8,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,9,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,10,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,11,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,12,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,13,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,14,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,15,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,16,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,17,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,18,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,19,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,20,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,21,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,22,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,23,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,24,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,25,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,26,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,27,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,28,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,29,0.265625
+capacity,Tier 4 with batch signing,SQIsign-V signatures per handshake,ratio,30,0.265625

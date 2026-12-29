@@ -1,0 +1,91 @@
+Caltrop benchmark, run 2026-12-20 00:20:08 UTC
+Run by Muhammad Shaheer Bin Junaid on LAPTOP-TQJ2V3EQ, Intel(R) Core(TM) i9-14900HX
+caltrop 0.1.0 release build; windows x86_64; Intel(R) Core(TM) i9-14900HX; 32 logical cores; CPU features aes pclmulqdq avx2 bmi2 adx
+1000 counted rounds after 10 warm-up rounds; 30 capacity windows after one warm-up, 64 handshakes at once, 16 SQIsign-V signing slots; order shuffled from seed 1797726008562.
+Each interval is the 95% percentile bootstrap of the median from 10000 resamples, drawn from the same seed and the row's name.
+
+| Algorithm | Measure | Unit | Median | 95% Interval | p10 | p90 | Mean | Min | Max |
+|---|---|---|---|---|---|---|---|---|---|
+| X448 | key generation | ms | 0.2662 | 0.2629 to 0.2677 | 0.2340 | 0.3189 | 0.2803 | 0.2260 | 0.8675 |
+| X448 | encapsulation | ms | 0.5232 | 0.5199 to 0.5296 | 0.4633 | 0.6385 | 0.5473 | 0.4472 | 1.647 |
+| X448 | decapsulation | ms | 0.2607 | 0.2598 to 0.2636 | 0.2311 | 0.3073 | 0.2697 | 0.2248 | 0.6849 |
+| ML-KEM-1024 | key generation | ms | 0.0345 | 0.0341 to 0.0350 | 0.0289 | 0.0474 | 0.0380 | 0.0233 | 0.2925 |
+| ML-KEM-1024 | encapsulation | ms | 0.0315 | 0.0312 to 0.0318 | 0.0273 | 0.0368 | 0.0338 | 0.0225 | 0.2970 |
+| ML-KEM-1024 | decapsulation | ms | 0.0253 | 0.0250 to 0.0255 | 0.0217 | 0.0294 | 0.0260 | 0.0165 | 0.1132 |
+| HQC-5 | key generation | ms | 0.9552 | 0.9471 to 0.9616 | 0.8439 | 1.109 | 0.9747 | 0.8186 | 1.747 |
+| HQC-5 | encapsulation | ms | 1.636 | 1.624 to 1.648 | 1.443 | 1.834 | 1.649 | 1.403 | 2.838 |
+| HQC-5 | decapsulation | ms | 2.650 | 2.634 to 2.668 | 2.272 | 3.107 | 2.692 | 2.167 | 7.438 |
+| eFrodoKEM-1344-SHAKE | key generation | ms | 4.599 | 4.573 to 4.630 | 4.077 | 5.133 | 4.619 | 3.840 | 7.211 |
+| eFrodoKEM-1344-SHAKE | encapsulation | ms | 4.889 | 4.837 to 4.927 | 4.252 | 5.514 | 4.891 | 3.989 | 8.141 |
+| eFrodoKEM-1344-SHAKE | decapsulation | ms | 4.825 | 4.790 to 4.857 | 4.165 | 5.276 | 4.772 | 3.903 | 7.569 |
+| ML-DSA-87 | key generation | ms | 0.2056 | 0.2030 to 0.2079 | 0.1787 | 0.2519 | 0.2140 | 0.1622 | 0.7873 |
+| ML-DSA-87 | signing | ms | 0.3532 | 0.3318 to 0.3716 | 0.1597 | 0.8881 | 0.4595 | 0.1368 | 3.146 |
+| ML-DSA-87 | verification | ms | 0.1442 | 0.1432 to 0.1455 | 0.1273 | 0.1705 | 0.1510 | 0.1242 | 0.5455 |
+| SLH-DSA-SHA2-256s | key generation | ms | 15.806 | 15.762 to 15.855 | 14.892 | 16.531 | 15.769 | 14.341 | 21.497 |
+| SLH-DSA-SHA2-256s | signing | ms | 236.1 | 235.8 to 236.3 | 231.6 | 239.5 | 235.7 | 218.8 | 248.7 |
+| SLH-DSA-SHA2-256s | verification | ms | 0.3158 | 0.3145 to 0.3174 | 0.2965 | 0.3396 | 0.3245 | 0.2844 | 0.7590 |
+| SQIsign-V | key generation | ms | 50.253 | 49.818 to 50.756 | 44.271 | 69.748 | 54.658 | 40.791 | 169.3 |
+| SQIsign-V | signing | ms | 158.1 | 156.5 to 160.6 | 133.3 | 212.1 | 166.9 | 120.6 | 425.3 |
+| SQIsign-V | verification | ms | 16.832 | 16.783 to 16.871 | 15.740 | 17.624 | 16.750 | 14.729 | 20.354 |
+| UOV-V-pkc | key generation | ms | 5.808 | 5.768 to 5.839 | 5.245 | 6.425 | 5.850 | 4.909 | 9.040 |
+| UOV-V-pkc | signing | ms | 0.1203 | 0.1194 to 0.1214 | 0.1033 | 0.1597 | 0.1309 | 0.0914 | 0.5349 |
+| UOV-V-pkc | verification | ms | 0.2055 | 0.2041 to 0.2074 | 0.1790 | 0.2512 | 0.2135 | 0.1746 | 0.6570 |
+| FAEST-256s | key generation | ms | 0.0019 | 0.0018 to 0.0019 | 0.0013 | 0.0029 | 0.0021 | 0.0009 | 0.0316 |
+| FAEST-256s | signing | ms | 38.545 | 38.418 to 38.606 | 36.684 | 39.722 | 38.346 | 34.535 | 41.581 |
+| FAEST-256s | verification | ms | 38.138 | 38.032 to 38.217 | 36.252 | 39.183 | 37.897 | 34.081 | 42.246 |
+
+| Tier | Measure | Unit | Median | 95% Interval | p10 | p90 | Mean | Min | Max |
+|---|---|---|---|---|---|---|---|---|---|
+| Tier 0 | client key shares and ClientHello | ms | 0.3085 | 0.3055 to 0.3116 | 0.2605 | 0.4342 | 0.3373 | 0.2495 | 1.710 |
+| Tier 0 | server first flight | ms | 1.127 | 1.100 to 1.155 | 0.8349 | 1.832 | 1.255 | 0.6974 | 5.191 |
+| Tier 0 | client reply to the first flight | ms | 0.8491 | 0.8423 to 0.8548 | 0.7178 | 1.170 | 0.9102 | 0.6959 | 3.232 |
+| Tier 0 | client computing in all | ms | 1.172 | 1.166 to 1.178 | 0.9966 | 1.581 | 1.247 | 0.9495 | 3.508 |
+| Tier 0 | server computing in all | ms | 1.130 | 1.103 to 1.158 | 0.8376 | 1.836 | 1.259 | 0.7000 | 5.194 |
+| Tier 0 | client to server bytes | B | 1758 | 1758 to 1758 | 1758 | 1758 | 1758 | 1758 | 1758 |
+| Tier 0 | server to client bytes | B | 20939 | 20939 to 20939 | 20939 | 20939 | 20939 | 20939 | 20939 |
+| Tier 0m | client key shares and ClientHello | ms | 0.3108 | 0.3068 to 0.3126 | 0.2617 | 0.4379 | 0.3404 | 0.2504 | 1.189 |
+| Tier 0m | server first flight | ms | 1.078 | 1.050 to 1.116 | 0.7860 | 1.731 | 1.214 | 0.6640 | 3.985 |
+| Tier 0m | client reply to the first flight | ms | 0.5213 | 0.5172 to 0.5247 | 0.4415 | 0.7149 | 0.5655 | 0.4260 | 2.313 |
+| Tier 0m | client computing in all | ms | 0.8432 | 0.8367 to 0.8485 | 0.7180 | 1.132 | 0.9058 | 0.6817 | 2.604 |
+| Tier 0m | server computing in all | ms | 1.082 | 1.053 to 1.119 | 0.7904 | 1.735 | 1.217 | 0.6673 | 3.988 |
+| Tier 0m | client to server bytes | B | 1758 | 1758 to 1758 | 1758 | 1758 | 1758 | 1758 | 1758 |
+| Tier 0m | server to client bytes | B | 9652 | 9652 to 9652 | 9652 | 9652 | 9652 | 9652 | 9652 |
+| Tier 1 | client key shares and ClientHello | ms | 1.330 | 1.320 to 1.341 | 1.128 | 1.684 | 1.401 | 1.077 | 4.230 |
+| Tier 1 | server first flight | ms | 2.900 | 2.866 to 2.928 | 2.504 | 3.933 | 3.112 | 2.212 | 6.806 |
+| Tier 1 | client reply to the first flight | ms | 3.617 | 3.595 to 3.636 | 3.177 | 4.588 | 3.789 | 3.004 | 9.332 |
+| Tier 1 | client computing in all | ms | 4.985 | 4.965 to 5.011 | 4.447 | 6.261 | 5.190 | 4.113 | 11.077 |
+| Tier 1 | server computing in all | ms | 2.905 | 2.869 to 2.931 | 2.507 | 3.937 | 3.115 | 2.215 | 6.809 |
+| Tier 1 | client to server bytes | B | 9000 | 9000 to 9000 | 9000 | 9000 | 9000 | 9000 | 9000 |
+| Tier 1 | server to client bytes | B | 35365 | 35365 to 35365 | 35365 | 35365 | 35365 | 35365 | 35365 |
+| Tier 2 | client key shares and ClientHello | ms | 1.337 | 1.324 to 1.346 | 1.142 | 1.807 | 1.446 | 1.083 | 4.512 |
+| Tier 2 | server first flight | ms | 2.508 | 2.497 to 2.520 | 2.171 | 3.260 | 2.674 | 2.056 | 7.374 |
+| Tier 2 | client reply to the first flight | ms | 5.384 | 5.356 to 5.413 | 4.819 | 6.661 | 5.615 | 4.400 | 19.169 |
+| Tier 2 | client computing in all | ms | 6.768 | 6.737 to 6.803 | 6.074 | 8.481 | 7.065 | 5.565 | 20.495 |
+| Tier 2 | server computing in all | ms | 5.341 | 5.317 to 5.363 | 4.799 | 6.927 | 5.610 | 4.412 | 13.041 |
+| Tier 2 | client to server bytes | B | 25004 | 25004 to 25004 | 25004 | 25004 | 25004 | 25004 | 25004 |
+| Tier 2 | server to client bytes | B | 36947 | 36947 to 36947 | 36947 | 36947 | 36947 | 36947 | 36947 |
+| Tier 3 | client key shares and ClientHello | ms | 1.331 | 1.323 to 1.341 | 1.142 | 1.755 | 1.443 | 1.076 | 4.338 |
+| Tier 3 | server first flight | ms | 2.479 | 2.467 to 2.489 | 2.157 | 3.232 | 2.638 | 2.034 | 7.509 |
+| Tier 3 | client reply to the first flight | ms | 5.045 | 5.013 to 5.080 | 4.498 | 6.342 | 5.283 | 4.173 | 12.232 |
+| Tier 3 | client computing in all | ms | 6.417 | 6.388 to 6.453 | 5.751 | 8.088 | 6.730 | 5.339 | 16.225 |
+| Tier 3 | server computing in all | ms | 5.327 | 5.308 to 5.344 | 4.826 | 6.933 | 5.597 | 4.362 | 11.094 |
+| Tier 3 | client to server bytes | B | 25004 | 25004 to 25004 | 25004 | 25004 | 25004 | 25004 | 25004 |
+| Tier 3 | server to client bytes | B | 25660 | 25660 to 25660 | 25660 | 25660 | 25660 | 25660 | 25660 |
+| Tier 4 | client key shares and ClientHello | ms | 6.057 | 6.030 to 6.090 | 5.468 | 7.598 | 6.370 | 5.043 | 14.580 |
+| Tier 4 | server first flight | ms | 178.6 | 176.6 to 181.6 | 143.9 | 239.6 | 187.0 | 121.1 | 442.4 |
+| Tier 4 | client reply to the first flight | ms | 27.629 | 27.547 to 27.728 | 25.770 | 33.936 | 28.906 | 23.210 | 56.441 |
+| Tier 4 | client computing in all | ms | 33.703 | 33.592 to 33.808 | 31.774 | 41.309 | 35.280 | 28.498 | 64.543 |
+| Tier 4 | server computing in all | ms | 181.5 | 179.9 to 184.9 | 146.8 | 243.1 | 189.9 | 123.8 | 445.0 |
+| Tier 4 | client to server bytes | B | 46529 | 46529 to 46529 | 46529 | 46529 | 46529 | 46529 | 46529 |
+| Tier 4 | server to client bytes | B | 47886 | 47886 to 47886 | 47886 | 47886 | 47886 | 47886 | 47886 |
+
+| Tier | Measure | Unit | Median | 95% Interval | p10 | p90 | Mean | Min | Max |
+|---|---|---|---|---|---|---|---|---|---|
+| Tier 0 | server handshakes per second with 64 at once | per s | 6680.5 | 6472.8 to 7083.7 | 6090.4 | 7789.0 | 6890.0 | 5368.0 | 8855.2 |
+| Tier 0m | server handshakes per second with 64 at once | per s | 6983.0 | 6721.3 to 7277.5 | 5957.4 | 7822.7 | 6991.9 | 5035.5 | 8768.6 |
+| Tier 1 | server handshakes per second with 64 at once | per s | 3832.6 | 3723.7 to 3895.3 | 3417.1 | 4036.6 | 3807.2 | 3364.5 | 4395.5 |
+| Tier 2 | server handshakes per second with 64 at once | per s | 2232.3 | 2198.3 to 2260.6 | 2143.9 | 2311.1 | 2235.9 | 2070.2 | 2386.0 |
+| Tier 3 | server handshakes per second with 64 at once | per s | 2287.2 | 2258.7 to 2304.8 | 2199.5 | 2357.0 | 2285.7 | 2047.2 | 2475.2 |
+| Tier 4 | server handshakes per second with 64 at once | per s | 49.619 | 48.810 to 50.766 | 46.509 | 51.658 | 49.581 | 43.153 | 54.424 |
+| Tier 4 with batch signing | server handshakes per second with 64 at once | per s | 109.2 | 107.0 to 113.5 | 95.286 | 116.6 | 108.6 | 86.087 | 125.9 |
+| Tier 4 with batch signing | SQIsign-V signatures per handshake | ratio | 0.2656 | 0.2656 to 0.2656 | 0.2656 | 0.2656 | 0.2656 | 0.2656 | 0.2656 |

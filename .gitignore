@@ -1,0 +1,33 @@
+# Build output and caches
+/target
+__pycache__/
+*.pyc
+
+# Models written by proverif/generate.py
+/proverif/build
+/proverif/build-attack
+/proverif/build-reach
+
+# Raw files that come with the data archive on Zenodo
+/data/field/campaign/
+/data/field/campaign-wide/
+/data/field/campaign-dedicated/
+/data/server/
+/proverif/results/*/raw*/
+!/proverif/results/*-reach/raw/
+/proverif/results/*/*.md
+
+# Written by local runs
+/data/loopback/
+/trust.bundle
+
+# Cloud credentials and server lists
+hcloud.token
+servers.json
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,4 @@
+Al-Khobar, Saudi Arabia: 176 runs; after more than 5 quiet seconds 3480 of 8522 slow; sooner 7 of 8766 slow
+Ashburn, Virginia, United States: 192 runs; after more than 5 quiet seconds 0 of 7759 slow; sooner 0 of 11441 slow
+Helsinki, Finland: 192 runs; after more than 5 quiet seconds 0 of 1055 slow; sooner 0 of 18145 slow
+Singapore: 192 runs; after more than 5 quiet seconds 2 of 12214 slow; sooner 0 of 6986 slow

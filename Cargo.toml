@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+# vendor/quinn-proto is quinn-proto 0.11.19 with one change, described in
+# vendor/PATCHES.md. It builds as a dependency, not as a workspace member,
+# so the workspace's lints and tests stay Caltrop's own.
+exclude = ["vendor/quinn-proto"]
+members = [
+    "crates/caltrop-params",
+    "crates/caltrop-budget",
+    "crates/caltrop-bench",
+    "crates/caltrop-core",
+    "crates/caltrop-quic",
+    "crates/caltrop-netem",
+    "crates/caltrop-pageload",
+    "crates/tiltyard",
+]
+
+[patch.crates-io]
+quinn-proto = { path = "vendor/quinn-proto" }
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Muhammad Shaheer Bin Junaid <contact@mshaheerbjunaid.com>"]
+license = "MIT"
+rust-version = "1.95"
+# A research artefact, not a set of libraries for crates.io. This also lets
+# cargo-deny accept the path dependencies between the workspace's crates.
+publish = false
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+# Integer overflow panics instead of wrapping, so a length computed from
+# hostile input can never silently wrap into a small buffer size.
+overflow-checks = true
+
+# Optimise dependencies even in debug and test builds, so SLH-DSA signing,
+# SQIsign and HQC key generation do not make the test suite crawl. The
+# workspace's own crates get a lighter optimisation and keep their debug
+# assertions and overflow checks.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Lints that apply to every crate. Unsafe code is forbidden outright; the
+# clippy set catches leftover debugging and panicking shortcuts.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+non_ascii_idents = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+mem_forget = "deny"

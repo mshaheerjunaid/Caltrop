@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: Please cite the paper, and the software and data when you use them.
+title: Caltrop
+abstract: >-
+  Caltrop is a post-quantum authenticated key exchange for QUIC that spreads
+  session secrecy and server authentication across unrelated mathematical
+  families, so that a connection survives a cryptanalytic break of one of
+  them. This repository holds the Rust implementation, the protocol
+  specification, 596 ProVerif models with their results, and the measurements
+  of eight days on real networks.
+type: software
+doi: 10.5281/zenodo.25747549
+version: 0.1.0
+date-released: 2027-01-01
+license: MIT
+repository-code: https://github.com/mshaheerjunaid/Caltrop
+authors:
+  - family-names: Junaid
+    given-names: Muhammad Shaheer Bin
+    email: contact@mshaheerbjunaid.com
+    orcid: https://orcid.org/0009-0002-4088-6232
+keywords:
+  - post-quantum cryptography
+  - authenticated key exchange
+  - QUIC
+  - cryptographic diversity
+  - KEM authentication
+  - ProVerif
+  - network measurement
+preferred-citation:
+  type: article
+  status: preprint
+  title: >-
+    A Tiered Cross-Family Authenticated Key Exchange for Post-Quantum QUIC
+    with Symbolic Security Analysis and Wide-Area Performance Evaluation
+  year: 2027
+  authors:
+    - family-names: Junaid
+      given-names: Muhammad Shaheer Bin
+      email: contact@mshaheerbjunaid.com
+      orcid: https://orcid.org/0009-0002-4088-6232

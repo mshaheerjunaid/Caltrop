@@ -1,0 +1,7 @@
+tier,client_first_raw,server_first_raw,client_later_raw,client_datagrams,client_udp,quic_allowance,server_handshake_est,server_udp_est,quic_one_rtt,client_padding_needed,tcp_server_bytes_est,tcp_initial_window,tcp_one_rtt
+0,1624,20689,0,2,2400,7200,21589,22539,false,6000,21633,14600,false
+0m,1624,10483,0,2,2400,7200,11033,11533,false,2400,11055,14600,true
+1,8861,35110,0,8,9600,28800,36010,37610,false,3600,36076,14600,false
+2,8861,36696,15989,8,9600,28800,37596,39246,false,3600,37662,14600,false
+3,8861,26490,15989,8,9600,28800,27040,28240,true,0,27084,14600,false
+4,30381,48697,15989,27,32400,97200,49247,51397,true,0,49335,14600,false

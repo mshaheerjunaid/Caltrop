@@ -1,0 +1,13 @@
+policy,arm,phase,start_unix_ms,end_unix_ms,server_cpu_s,flood_rate,client_vantage
+retry-above-8,tls,quiet,1798585394711,1798585404036,0.344,0,loopback-retry-above-8-tls-quiet
+retry-above-8,tls,flood,1798585404041,1798585418201,0.766,200,loopback-retry-above-8-tls-flood
+retry-above-8,3,quiet,1798585443959,1798585453677,0.891,0,loopback-retry-above-8-3-quiet
+retry-above-8,3,flood,1798585453678,1798585467973,1.344,200,loopback-retry-above-8-3-flood
+retry-above-8,4,quiet,1798585493727,1798585511831,9.094,0,loopback-retry-above-8-4-quiet
+retry-above-8,4,flood,1798585511831,1798585535767,11.641,200,loopback-retry-above-8-4-flood
+no-retry,tls,quiet,1798585565228,1798585574201,0.297,0,loopback-no-retry-tls-quiet
+no-retry,tls,flood,1798585574201,1798585587982,1.031,200,loopback-no-retry-tls-flood
+no-retry,3,quiet,1798585613618,1798585623220,0.984,0,loopback-no-retry-3-quiet
+no-retry,3,flood,1798585623220,1798585637090,1.000,200,loopback-no-retry-3-flood
+no-retry,4,quiet,1798585662957,1798585681070,9.078,0,loopback-no-retry-4-quiet
+no-retry,4,flood,1798585681070,1798585695213,1.906,200,loopback-no-retry-4-flood

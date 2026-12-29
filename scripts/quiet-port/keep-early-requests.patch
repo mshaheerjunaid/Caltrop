@@ -1,0 +1,47 @@
+--- vendor/quinn-proto/src/connection/mod.rs
++++ vendor/quinn-proto/src/connection/mod.rs
+@@ -174,6 +174,7 @@
+     spin_enabled: bool,
+     /// Outgoing spin bit state
+     spin: bool,
++    early_1rtt: Vec<(SocketAddr, Option<EcnCodepoint>, PartialDecode)>,
+     /// Packet number spaces: initial, handshake, 1-RTT
+     spaces: [PacketSpace; 3],
+     /// Highest usable packet number space
+@@ -314,6 +315,7 @@
+             endpoint_events: VecDeque::new(),
+             spin_enabled: config.allow_spin && rng.random_ratio(7, 8),
+             spin: false,
++            early_1rtt: Vec::new(),
+             spaces: [initial_space, PacketSpace::new(now), PacketSpace::new(now)],
+             highest_space: SpaceId::Initial,
+             prev_crypto: None,
+@@ -2295,6 +2297,16 @@
+         ecn: Option<EcnCodepoint>,
+         partial_decode: PartialDecode,
+     ) {
++        // Keep 1-RTT packets that overtook the client's Finished (RFC 9001, section 5.7).
++        if self.side.is_server()
++            && self.state.is_handshake()
++            && partial_decode.space() == Some(SpaceId::Data)
++            && !partial_decode.is_0rtt()
++            && self.early_1rtt.len() < 16
++        {
++            self.early_1rtt.push((remote, ecn, partial_decode));
++            return;
++        }
+         if let Some(decoded) = packet_crypto::unprotect_header(
+             partial_decode,
+             &self.spaces,
+@@ -2303,6 +2315,11 @@
+         ) {
+             self.handle_packet(now, remote, ecn, decoded.packet, decoded.stateless_reset);
+         }
++        if !self.early_1rtt.is_empty() && matches!(self.state, State::Established) {
++            for (remote, ecn, early) in mem::take(&mut self.early_1rtt) {
++                self.handle_decode(now, remote, ecn, early);
++            }
++        }
+     }
+ 
+     fn handle_packet(

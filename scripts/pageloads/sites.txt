@@ -1,0 +1,16 @@
+# The ten pages of the page-load experiment, one URL per line. A line that
+# starts with # is a note.
+#
+# They are two pages of Wikipedia, news sites from Britain, Saudi Arabia and
+# Pakistan, the home pages of GitHub, Cloudflare and Mozilla, and two pages of
+# NIST. caltrop-pageload record puts them into one archive.
+https://www.wikipedia.org/
+https://en.wikipedia.org/wiki/Post-quantum_cryptography
+https://www.bbc.com/news
+https://www.arabnews.com/
+https://tribune.com.pk/
+https://github.com/
+https://www.cloudflare.com/
+https://www.mozilla.org/en-US/
+https://www.nist.gov/
+https://csrc.nist.gov/projects/post-quantum-cryptography

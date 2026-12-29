@@ -1,0 +1,27 @@
+Caltrop byte budget, run 2026-12-13 03:18:34 UTC
+
+Raw cryptographic bytes (published sizes, no framing)
+
+| Tier | Client first flight | Server first flight | Later client bytes | Key exchange families | Falls to a single break of |
+|---|---|---|---|---|---|
+| 0 | 1,624 | 20,689 | 0 | LAT+ECC | LAT, LWE |
+| 0m | 1,624 | 10,483 | 0 | LAT+ECC | LAT, LWE |
+| 1 | 8,861 | 35,110 | 0 | LAT+COD+ECC | LAT, LWE |
+| 2 | 8,861 | 36,696 | 15,989 | LAT+COD+ECC | LAT, LWE |
+| 3 | 8,861 | 26,490 | 15,989 | LAT+COD+ECC | none |
+| 4 | 30,381 | 48,697 | 15,989 | LAT+COD+ECC+LWE | none |
+
+Wire estimate under stated assumptions
+
+Assumptions: datagram 1200 B, packet overhead 50 B, ClientHello extra 300 B, server base 200 B, per-certificate fields 350 B, MTC proof 1640 B, TCP 10 x 1460 B.
+
+| Tier | Client datagrams | Client UDP bytes | QUIC allowance (3x) | Server UDP bytes | One RTT on QUIC | Extra client padding to fit | Server bytes on TCP | One RTT on TCP (IW10) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 2 | 2,400 | 7,200 | 22,539 | no | 6,000 | 21,633 | no |
+| 0m | 2 | 2,400 | 7,200 | 11,533 | no | 2,400 | 11,055 | yes |
+| 1 | 8 | 9,600 | 28,800 | 37,610 | no | 3,600 | 36,076 | no |
+| 2 | 8 | 9,600 | 28,800 | 39,246 | no | 3,600 | 37,662 | no |
+| 3 | 8 | 9,600 | 28,800 | 28,240 | yes | 0 | 27,084 | no |
+| 4 | 27 | 32,400 | 97,200 | 51,397 | yes | 0 | 49,335 | no |
+
+Tier 3 versus Tier 0: 7,237 more client bytes buy a server flight 5,801 bytes larger.
